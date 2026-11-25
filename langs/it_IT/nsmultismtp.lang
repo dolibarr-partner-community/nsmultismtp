@@ -1,0 +1,208 @@
+# Copyright (C) 2026 Nicolas Silobre <contact@ns-info.fr>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
+#
+# Generali
+#
+ModuleNsmultismtpName = Multi SMTP per utente
+ModuleNsmultismtpDesc = Invio delle email di ogni utente tramite il proprio server SMTP (Gmail, Google Workspace, Microsoft 365, OVH… e qualsiasi altro server)
+NsmultismtpDescription = Invio delle email di ogni utente tramite il proprio server SMTP (Gmail, Google Workspace, Microsoft 365, OVH… e qualsiasi altro server)
+NsmultismtpArea = Multi SMTP per utente
+NsmultismtpErrorNsinfoRequired = È richiesto il framework NSINFO versione 24.0.0 o successiva: il modulo «NS INFO» (nsinfo) deve essere installato e attivato prima di attivare il modulo «Multi SMTP per utente».
+
+#
+# Impostazioni
+#
+NsmultismtpSetup = Multi SMTP per utente - Impostazioni
+Settings = Impostazioni
+NsmultismtpAbout = Multi SMTP per utente - Informazioni
+NSMULTISMTP_GENERAL1 = Email instradate
+NSMULTISMTP_GENERAL2 = Mittente e invio
+NSMULTISMTP_ROUTE_STANDARD = Email inviate dagli elementi (fatture, preventivi, ordini, terze parti…)
+NSMULTISMTP_ROUTE_STANDARD_Tooltip = Un'email inviata dalla scheda di un elemento da un utente che ha un profilo SMTP attivo passa dal server del suo profilo.
+NSMULTISMTP_ROUTE_TICKET = Risposte ai ticket
+NSMULTISMTP_ROUTE_TICKET_Tooltip = Le risposte inviate da un ticket passano dal profilo SMTP dell'utente che risponde.
+NSMULTISMTP_ROUTE_NOTIFICATION = Notifiche automatiche
+NSMULTISMTP_ROUTE_NOTIFICATION_Tooltip = Le notifiche del modulo Notifiche, attivate dall'azione di un utente, passano dal profilo SMTP di quell'utente. Disattivato: mantengono la configurazione generale delle email.
+NSMULTISMTP_ROUTE_EMAILING = Campagne email
+NSMULTISMTP_ROUTE_EMAILING_Tooltip = Le campagne email passano dal profilo SMTP dell'utente che le invia. Attenzione ai limiti di invio dei fornitori (Gmail, Microsoft 365…).
+NSMULTISMTP_ROUTE_OTHER = Altre email inviate da un utente
+NSMULTISMTP_ROUTE_OTHER_Tooltip = Email inviate da altri moduli con il proprio contesto di invio. L'email «password dimenticata» mantiene sempre la configurazione generale.
+NSMULTISMTP_FORCE_FROM = Mittente sostituito con l'indirizzo del profilo
+NSMULTISMTP_FORCE_FROM_Tooltip = I fornitori (Gmail, Microsoft 365…) rifiutano o riscrivono un mittente diverso dall'account collegato: viene usato l'indirizzo di invio del profilo, con il nome scelto nel modulo dell'email.
+NSMULTISMTP_REPLYTO_ORIGINAL = Indirizzo originale come indirizzo di risposta
+NSMULTISMTP_REPLYTO_ORIGINAL_Tooltip = Quando il mittente scelto nel modulo viene sostituito, le risposte arrivano comunque all'indirizzo scelto (se non è già indicato un indirizzo di risposta).
+NSMULTISMTP_USE_SWIFTMAILER = Invio con la libreria Swift Mailer
+NSMULTISMTP_USE_SWIFTMAILER_Tooltip = Per impostazione predefinita i profili inviano con la libreria SMTP/SMTPS di Dolibarr. Attiva per usare Swift Mailer.
+
+#
+# Permessi
+#
+Permission13651201 = Consultare i profili SMTP di tutti gli utenti
+Permission13651202 = Creare e modificare i profili SMTP di tutti gli utenti
+Permission13651203 = Eliminare i profili SMTP
+Permission13651204 = Gestire il proprio profilo SMTP
+
+#
+# Menu e schede
+#
+NsmultismtpMenu = Profili SMTP
+NsmultismtpMenuList = Elenco dei profili
+NsmultismtpMenuNew = Nuovo profilo SMTP
+NsmultismtpMenuMine = Il mio profilo SMTP
+NsmultismtpUserTab = Profilo SMTP
+SmtpProfile = Profilo SMTP
+SmtpProfiles = Profili SMTP
+DeleteSmtpProfile = Elimina il profilo SMTP
+
+#
+# Campi del profilo
+#
+NsmultismtpUser = Utente
+NsmultismtpProvider = Fornitore
+NsmultismtpEmail = Indirizzo di invio
+NsmultismtpEmailHelp = Indirizzo della casella di invio: le email dell'utente partono con questo indirizzo.
+NsmultismtpFromName = Nome del mittente
+NsmultismtpFromNameHelp = Nome visualizzato dal destinatario. Vuoto: nome scelto nel modulo dell'email.
+NsmultismtpHost = Server SMTP
+NsmultismtpPort = Porta
+NsmultismtpSecurity = Sicurezza
+NsmultismtpSecurityStarttls = STARTTLS (porta 587)
+NsmultismtpSecuritySsl = SSL / TLS (porta 465)
+NsmultismtpSecurityNone = Nessuna
+NsmultismtpAuthType = Autenticazione
+NsmultismtpAuthLogin = Identificativo e password (LOGIN)
+NsmultismtpAuthPlain = Identificativo e password (PLAIN)
+NsmultismtpAuthOauth = OAuth2 (Google, Microsoft)
+NsmultismtpLogin = Identificativo
+NsmultismtpPassword = Password
+NsmultismtpPasswordHelp = Password della casella o password dell'applicazione. È cifrata nel database e non viene mai rivisualizzata.
+NsmultismtpPasswordPlaceholder = Password o password dell'applicazione
+NsmultismtpPasswordKeep = Lasciare vuoto per conservare la password salvata
+NsmultismtpPasswordClear = Cancellare la password salvata
+NsmultismtpPasswordSaved = salvata (cifrata)
+NsmultismtpPasswordNone = Nessuna password salvata
+NsmultismtpShowPassword = Mostra o nascondi la password
+NsmultismtpOauthService = Servizio OAuth2
+NsmultismtpOauthServiceHelp = Servizio OAuth2 dichiarato in Home > Impostazioni > Moduli > OAuth, con un token generato per la casella dell'utente.
+NsmultismtpOauthChoose = Scegli il servizio OAuth2
+NsmultismtpOauthNoService = Nessun servizio OAuth2 dichiarato in Dolibarr
+NsmultismtpOauthToken = Token OAuth2
+NsmultismtpOauthTokenOk = Token generato
+NsmultismtpOauthNoToken = Nessun token: generalo nei token OAuth di Dolibarr
+NsmultismtpOauthServiceUnknown = Servizio OAuth2 sconosciuto o eliminato
+NsmultismtpAllowSelfSigned = Accetta un certificato autofirmato
+NsmultismtpDateLastTest = Ultimo test
+NsmultismtpLastStatus = Ultimo risultato
+NsmultismtpLastMessage = Ultimo messaggio
+NsmultismtpDateLastUse = Ultimo invio
+NsmultismtpNbSent = Email inviate
+
+#
+# Fornitori
+#
+NsmultismtpChooseProvider = Scegli il tuo fornitore di posta: server, porta e sicurezza vengono compilati
+NsmultismtpProviderGmail = Gmail
+NsmultismtpProviderWorkspace = Google Workspace
+NsmultismtpProviderMicrosoft365 = Microsoft 365
+NsmultismtpProviderOutlook = Outlook.com / Hotmail
+NsmultismtpProviderOvh = OVH (MX Plan, Email Pro)
+NsmultismtpProviderOvhExchange = OVH Exchange
+NsmultismtpProviderIonos = IONOS
+NsmultismtpProviderOrange = Orange
+NsmultismtpProviderFree = Free
+NsmultismtpProviderSfr = SFR
+NsmultismtpProviderLaposte = La Poste
+NsmultismtpProviderGandi = Gandi
+NsmultismtpProviderInfomaniak = Infomaniak
+NsmultismtpProviderO2switch = o2switch
+NsmultismtpProviderYahoo = Yahoo
+NsmultismtpProviderZoho = Zoho Mail
+NsmultismtpProviderIcloud = iCloud
+NsmultismtpProviderBrevo = Brevo
+NsmultismtpProviderCustom = Altro server
+NsmultismtpGuideTitle = Per collegarsi a %s
+NsmultismtpNeedGmail = <b>Password dell'applicazione</b> (la password dell'account viene rifiutata): attiva la verifica in due passaggi dell'account Google, poi crea una password dell'applicazione di 16 caratteri e inseriscila qui. Altra possibilità: <b>OAuth2</b>, con un'applicazione dichiarata in Google Cloud (credenziali OAuth, URL di reindirizzamento fornito da Dolibarr), il servizio aggiunto nel modulo OAuth di Dolibarr e un token generato con l'account Gmail. Limite di invio: 500 email al giorno.
+NsmultismtpNeedWorkspace = <b>Password dell'applicazione</b> dell'utente (verifica in due passaggi obbligatoria, autorizzata dall'amministratore nella console di amministrazione Google), oppure <b>OAuth2</b> con un'applicazione dichiarata in Google Cloud e un token generato per la casella. L'identificativo è l'indirizzo completo. Limite di invio: 2 000 email al giorno e per utente.
+NsmultismtpNeedMicrosoft365 = <b>OAuth2 consigliato</b>: Microsoft elimina l'autenticazione con password (SMTP AUTH di base). 1) Nel centro di amministrazione di Microsoft 365, attiva «SMTP autenticato» per la casella (Utenti > Utenti attivi > Posta > Gestisci app di posta). 2) In Microsoft Entra, registra un'applicazione (URL di reindirizzamento fornito dal modulo OAuth di Dolibarr), con l'autorizzazione SMTP.Send e un segreto client. 3) Aggiungi il servizio Microsoft nel modulo OAuth di Dolibarr e genera il token con l'account della casella. Server smtp.office365.com, porta 587, STARTTLS.
+NsmultismtpNeedOutlook = Gli account personali Outlook.com / Hotmail non accettano più la password: <b>OAuth2</b> obbligatorio (applicazione Microsoft Entra per account personali, servizio Microsoft nel modulo OAuth di Dolibarr, token generato con l'account).
+NsmultismtpNeedOvh = Indirizzo email completo e password della casella, creati nell'area clienti OVHcloud (Web Cloud > E-mail). MX Plan: ssl0.ovh.net, porta 465 (SSL). Email Pro: pro1.mail.ovh.net (o il server indicato nell'area clienti), porta 587 (STARTTLS).
+NsmultismtpNeedOvhExchange = Indirizzo email completo e password della casella Exchange. Il server (ex5.mail.ovh.net, ex4…) è indicato nell'area clienti OVHcloud (Microsoft > Exchange > Informazioni generali): correggilo se necessario. Porta 587, STARTTLS.
+NsmultismtpNeedMailbox = Indirizzo email completo e password della casella. Il server e la porta sono compilati con i valori abituali del fornitore: verificali nella guida del tuo client di posta se l'invio fallisce.
+NsmultismtpNeedO2switch = Indirizzo email completo e password della casella creata in cPanel. Server: il nome del tuo server o2switch o mail.iltuodominio.it (indicato in cPanel > Account email > Configura client di posta), porta 465 (SSL).
+NsmultismtpNeedYahoo = <b>Password dell'applicazione</b> obbligatoria: creala nelle impostazioni di sicurezza dell'account Yahoo (verifica in due passaggi attiva).
+NsmultismtpNeedZoho = Indirizzo email e password, oppure <b>password dell'applicazione</b> se la verifica in due passaggi è attiva. Server smtp.zoho.eu per un account europeo (smtp.zoho.com altrimenti), porta 465.
+NsmultismtpNeedIcloud = <b>Password specifica per app</b> obbligatoria, creata nell'account Apple (Accesso e sicurezza). Identificativo: indirizzo iCloud completo.
+NsmultismtpNeedBrevo = Identificativo SMTP e <b>chiave SMTP</b> forniti da Brevo (Impostazioni > SMTP e API). L'indirizzo di invio deve essere un mittente convalidato in Brevo.
+NsmultismtpNeedCustom = Server SMTP, porta, sicurezza, identificativo e password forniti dal tuo hosting o dal tuo amministratore. Porta 587 con STARTTLS o 465 con SSL nella maggior parte dei casi.
+NsmultismtpLinkGoogleAppPasswords = Password delle applicazioni Google
+NsmultismtpLinkGoogle2FA = Verifica in due passaggi
+NsmultismtpLinkGoogleSmtpDoc = Guida Gmail: invio da un'altra applicazione
+NsmultismtpLinkGoogleCloud = Google Cloud: credenziali OAuth
+NsmultismtpLinkWorkspaceAdmin = Console di amministrazione Google Workspace
+NsmultismtpLinkWorkspaceSmtpDoc = Guida Workspace: invio SMTP
+NsmultismtpLinkM365Admin = Centro di amministrazione Microsoft 365
+NsmultismtpLinkEntraApps = Microsoft Entra: registrazioni delle applicazioni
+NsmultismtpLinkM365SmtpDoc = Guida Microsoft: SMTP autenticato
+NsmultismtpLinkOutlookSettings = Impostazioni dell'account Outlook.com
+NsmultismtpLinkOutlookDoc = Guida Outlook.com: impostazioni SMTP
+NsmultismtpLinkOvhManager = Area clienti OVHcloud
+NsmultismtpLinkOvhDoc = Guida OVHcloud: configurare un indirizzo email
+NsmultismtpLinkIonos = Webmail IONOS
+NsmultismtpLinkGandi = Interfaccia Gandi
+NsmultismtpLinkInfomaniak = Manager Infomaniak
+NsmultismtpLinkYahooSecurity = Sicurezza dell'account Yahoo
+NsmultismtpLinkZohoAccounts = Zoho: password delle applicazioni
+NsmultismtpLinkAppleAccount = Account Apple
+NsmultismtpLinkBrevoSmtp = Brevo: chiavi SMTP
+NsmultismtpLinkDolibarrOauth = Servizi OAuth di Dolibarr
+NsmultismtpLinkDolibarrOauthTokens = Token OAuth di Dolibarr
+
+#
+# Controlli, test e stato
+#
+NsmultismtpErrorHost = Il server SMTP è vuoto o contiene caratteri non consentiti.
+NsmultismtpErrorPort = La porta deve essere compresa tra 1 e 65535.
+NsmultismtpErrorPortNotAllowed = Porta non consentita: sono accettate solo le porte SMTP %s. Un amministratore dei profili SMTP può scegliere un'altra porta.
+NsmultismtpErrorOauthService = Scegli il servizio OAuth2 della casella.
+NsmultismtpErrorOneActiveProfile = Questo utente ha già un profilo SMTP attivo: disattivalo prima.
+NsmultismtpProfileEnabled = Profilo SMTP attivato
+NsmultismtpProfileDisabled = Profilo SMTP disattivato: le email dell'utente tornano a partire con la configurazione generale
+NsmultismtpTestConnect = Verifica la connessione
+NsmultismtpTestMail = Invia un'email di prova
+NsmultismtpTestOk = Connessione al server SMTP riuscita
+NsmultismtpTestMailOk = Email di prova inviata
+NsmultismtpTestKo = Test fallito
+NsmultismtpTestMailSent = Email di prova per %s
+NsmultismtpTestMailSubject = Test del profilo SMTP %s
+NsmultismtpTestMailBody = Questa email di prova è stata inviata da Dolibarr con il server %s, porta %s. Il profilo SMTP funziona.
+NsmultismtpTestStepConnect = Connessione a %s:%s
+NsmultismtpTestStepTls = Connessione cifrata
+NsmultismtpTestStepAuth = Autenticazione riuscita (%s)
+NsmultismtpTestStepToken = Token OAuth2 presente
+NsmultismtpTestErrConnect = Impossibile connettersi a %s:%s
+NsmultismtpTestErrBanner = Risposta inattesa del server
+NsmultismtpTestErrStarttls = Cifratura STARTTLS non riuscita
+NsmultismtpTestErrAuth = Identificativo o password rifiutati
+NsmultismtpStateOk = Profilo funzionante
+NsmultismtpStateKo = Ultimo invio o test fallito
+NsmultismtpStateNever = Profilo non ancora testato
+NsmultismtpUserActive = Profilo SMTP attivo:
+NsmultismtpUserNoProfile = Nessun profilo SMTP attivo
+NsmultismtpUserNoProfileHelp = Le email di questo utente partono con la configurazione generale delle email di Dolibarr. Crea un profilo perché partano dalla propria casella (Gmail, Microsoft 365, OVH…).
+NsmultismtpUserOtherProfiles = Altri profili dell'utente
+NsmultismtpCreateProfile = Crea il profilo SMTP
+NsmultismtpOpenProfile = Apri il profilo SMTP
