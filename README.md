@@ -15,6 +15,7 @@
 - PHP : 7.4 - 8.3
 - Compatibilité : Dolibarr 20.0.0 - 24.0.x
 - NSINFO Framework : 24.0.7
+- Durée de garantie : 180 jours
 
 ## Liens
 
