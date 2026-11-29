@@ -62,7 +62,7 @@ class modNsmultismtp extends DolibarrModules
 		// Définit certaines fonctionnalités prises en charge par le module (déclencheurs, connexion, substitutions, menus, css, etc...)
 		$this->module_parts = array(
 			'triggers' => 0,
-			'css' => array('/nsmultismtp/css/nsmultismtp.css.php'),
+			'css' => array('/nsmultismtp/framework/css/nsinfo.css.php', '/nsmultismtp/framework/css/nsfa.css.php', '/nsmultismtp/css/nsmultismtp.css.php'),
 			/* BEGIN MODULEBUILDER HOOKSCONTEXTS */
 			'hooks' => array('mail'),
 			/* END MODULEBUILDER HOOKSCONTEXTS */
@@ -70,7 +70,7 @@ class modNsmultismtp extends DolibarrModules
 		$this->dirs = array("/nsmultismtp/temp");
 		$this->config_page_url = array("setup.php@nsmultismtp");
 		$this->hidden = false;
-		$this->depends = array('modNsinfo');	// Framework NSINFO (vérifié dans init() : activation refusée si non activé)
+		$this->depends = array();	// Framework NSINFO intégré au module (dossier framework/) : aucune dépendance
 		$this->requiredby = array();
 		$this->conflictwith = array();
 		$this->langfiles = array("nsmultismtp@nsmultismtp");
@@ -218,9 +218,9 @@ class modNsmultismtp extends DolibarrModules
 		/* BEGIN MODULEBUILDER LEFTMENU MYOBJECT */
 		/* END MODULEBUILDER LEFTMENU MYOBJECT */
 
-		dol_include_once('/nsinfo/lib/nsinfo.lib.php');
-		if (function_exists('nsinfoMenuMinimize')) {
-			$this->menu[$r++] = nsinfoMenuMinimize('nsmultismtp', 0, 'isModEnabled("nsmultismtp")');
+		dol_include_once('/nsmultismtp/framework/lib/nsinfo.lib.php');
+		if (function_exists('nsmultismtpfw_nsinfoMenuMinimize')) {
+			$this->menu[$r++] = nsmultismtpfw_nsinfoMenuMinimize('nsmultismtp', 0, 'isModEnabled("nsmultismtp")');
 		}
 
 		// Profils d'export fournis par ce module
@@ -245,16 +245,6 @@ class modNsmultismtp extends DolibarrModules
 	public function init($options = '')
 	{
 		global $langs;
-
-		// Le framework NSINFO (module nsinfo) doit être installé et activé, en version 24.0.0 au minimum (backport des
-		// fonctions de Dolibarr 23 utilisées par les pages générées par ModuleBuilder)
-		$nsinfoversion = (string) @file_get_contents(dol_buildpath('/nsinfo/VERSION'));
-		if (!isModEnabled('nsinfo') || version_compare(trim($nsinfoversion), '24.0.0', '<')) {
-			$langs->load('nsmultismtp@nsmultismtp');
-			$this->error = $langs->trans('NsmultismtpErrorNsinfoRequired');
-			dol_syslog(get_class($this).'::init '.$this->error, LOG_ERR);
-			return 0;
-		}
 
 		$result = $this->_load_tables('/nsmultismtp/sql/');
 		if ($result < 0) {

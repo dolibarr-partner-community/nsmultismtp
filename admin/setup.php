@@ -43,10 +43,10 @@ require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.formother.class.php';
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.form.class.php';
 dol_include_once('/nsmultismtp/lib/nsmultismtp.lib.php');
-dol_include_once('/nsinfo/lib/setup.lib.php');
+dol_include_once('/nsmultismtp/framework/lib/setup.lib.php');
 
 // Traductions
-$langs->loadLangs(array("admin", "nsinfo@nsinfo", "nsmultismtp@nsmultismtp"));
+$langs->loadLangs(array("admin", "nsmultismtpfw@nsmultismtp", "nsmultismtp@nsmultismtp"));
 
 // Contrôle d'accès
 if (!$user->admin) accessforbidden();
@@ -61,7 +61,7 @@ $valuetxt = GETPOST($vartxt, 'alpha');
 $varcolor = GETPOST('varcolor', 'alpha');
 $varround = GETPOST('varround', 'alpha');
 $value = GETPOST('value', 'alpha');
-$varlist = GETPOST('varlst', 'aZ09');	// Types listsel / seltags / multilistsel de nsinfoSetup()
+$varlist = GETPOST('varlst', 'aZ09');	// Types listsel / seltags / multilistsel de nsmultismtpfw_nsinfoSetup()
 
 
 $arrayofparameters = array(
@@ -93,7 +93,7 @@ $defaultvalue = isset($arrayofparameters[$var]['default']) ? $arrayofparameters[
 
 include DOL_DOCUMENT_ROOT.'/core/actions_setmoduleoptions.inc.php';
 
-nsinfoAction($action, $var, $value, $vartxt, $varround, $valuetxt, $defaultvalue, $varcolor, $varlist, '', '', $arrayofparameters);
+nsmultismtpfw_nsinfoAction($action, $var, $value, $vartxt, $varround, $valuetxt, $defaultvalue, $varcolor, $varlist, '', '', $arrayofparameters);
 
 
 /*
@@ -115,9 +115,9 @@ print load_fiche_titre($langs->trans($page_name), $linkback, 'object_nsmultismtp
 $head = nsmultismtpAdminPrepareHead();
 print dol_get_fiche_head($head, 'settings', $langs->trans("Settings"), -1, "nsmultismtp@nsmultismtp");
 
-print nsinfoDefaultsNotice($arrayofparameters);
+print nsmultismtpfw_nsinfoDefaultsNotice($arrayofparameters);
 ob_start();
-nsinfoSetup($arrayofparameters);
+nsmultismtpfw_nsinfoSetup($arrayofparameters);
 $html = ob_get_clean();
 
 // Sous-onglets verticaux (framework NSINFO) : un par section des réglages
@@ -131,16 +131,16 @@ $parts = array_values(array_filter($parts, function ($part) {
 }));
 if (count($parts) == count($sections)) {
 	// Sous-onglet dont un réglage n'est pas à sa valeur par défaut : picto de remise par défaut
-	$bysection = nsinfoDefaultsBySection($arrayofparameters);
+	$bysection = nsmultismtpfw_nsinfoDefaultsBySection($arrayofparameters);
 	$vhead = array();
 	foreach ($sections as $i => $section) {
-		$flag = !empty($bysection[$i]) ? ' '.nsinfoFaIcon('undo-alt', '#553885', 'solid', '') : '';
+		$flag = !empty($bysection[$i]) ? ' '.nsmultismtpfw_nsinfoFaIcon('undo-alt', '#553885', 'solid', '') : '';
 		if ($flag) {
 			$flag = '<span title="'.dol_escape_htmltag($langs->trans('NsinfoDefaultsDiffer', count($bysection[$i]))).'">'.$flag.'</span>';
 		}
 		$vhead[] = array('#section'.$i, nsmultismtpIcon($section[1], $section[2]).dol_escape_htmltag($section[0]).$flag, 'section'.$i);
 	}
-	nsinfoVerticalTabsStart($vhead, '');
+	nsmultismtpfw_nsinfoVerticalTabsStart($vhead, '');
 	foreach ($parts as $i => $part) {
 		// Le sous-onglet donne déjà le titre de la section
 		$part = preg_replace('#^\s*<table class="centpercent notopnoleftnoright table-fiche-title.*?</table>\s*#s', '', $part, 1);
@@ -162,7 +162,7 @@ jQuery(function() {
 	show(start);
 });
 </script>';
-	nsinfoVerticalTabsEnd();
+	nsmultismtpfw_nsinfoVerticalTabsEnd();
 } else {
 	print $html;
 }

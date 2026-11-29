@@ -10,3 +10,5 @@
 - Droits : consulter, créer et modifier, supprimer les profils de tous les utilisateurs ; gérer son propre profil SMTP (donné par défaut)
 - Langues : français, anglais, allemand, espagnol, italien
 - Code : commentaires traduits en français
+- Framework NSINFO intégré au module : le module « NS INFO » n'est plus nécessaire pour l'installer et l'activer
+- README et fiche Dolistore (français, anglais) : section sur la sécurité des mots de passe (chiffrement, déchiffrement, formulaire, clé de chiffrement)

@@ -21,7 +21,6 @@ ModuleNsmultismtpName = Multi SMTP por usuario
 ModuleNsmultismtpDesc = Envío de los correos de cada usuario mediante su propio servidor SMTP (Gmail, Google Workspace, Microsoft 365, OVH… y cualquier otro servidor)
 NsmultismtpDescription = Envío de los correos de cada usuario mediante su propio servidor SMTP (Gmail, Google Workspace, Microsoft 365, OVH… y cualquier otro servidor)
 NsmultismtpArea = Multi SMTP por usuario
-NsmultismtpErrorNsinfoRequired = Se requiere el framework NSINFO versión 24.0.0 o superior: el módulo «NS INFO» (nsinfo) debe estar instalado y activado antes de activar el módulo «Multi SMTP por usuario».
 
 #
 # Ajustes

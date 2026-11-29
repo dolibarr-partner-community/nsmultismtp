@@ -21,8 +21,8 @@
  * \brief   Fichiers de bibliothèque avec les fonctions communes pour Nsmultismtp
  */
 
-dol_include_once('/nsinfo/backport/backport.inc.php');
-dol_include_once('/nsinfo/lib/nsinfo.lib.php');	// Framework NSINFO : fonctions de Dolibarr 23 utilisées par les pages générées par ModuleBuilder
+dol_include_once('/nsmultismtp/framework/backport/backport.inc.php');
+dol_include_once('/nsmultismtp/framework/lib/nsinfo.lib.php');	// Framework NSINFO : fonctions de Dolibarr 23 utilisées par les pages générées par ModuleBuilder
 
 /**
  * Prépare l'en-tête des pages d'administration
@@ -33,7 +33,7 @@ function nsmultismtpAdminPrepareHead()
 {
 	global $db, $langs, $conf;
 
-	$langs->loadLangs(array("admin", "nsinfo@nsinfo", "nsmultismtp@nsmultismtp"));
+	$langs->loadLangs(array("admin", "nsmultismtpfw@nsmultismtp", "nsmultismtp@nsmultismtp"));
 
 	$h = 0;
 	$head = array();
@@ -57,24 +57,24 @@ function nsmultismtpAdminPrepareHead()
 	}
 
 	if (getDolGlobalString('MAIN_MULTILANGS')) {
-		$head[$h][0] = dol_buildpath("/nsinfo/admin/trad_module.php?namemodule=nsmultismtp", 1);
+		$head[$h][0] = dol_buildpath("/nsmultismtp/framework/admin/trad_module.php?namemodule=nsmultismtp", 1);
 		$head[$h][1] = nsmultismtpIcon('robot', '#2E7D32').$langs->trans("NsinfoTradTab");
 		$head[$h][2] = 'trad';
 		$h++;
 	}
 
-	$head[$h][0] = dol_buildpath("/nsinfo/admin/config_module.php?namemodule=nsmultismtp", 1);
+	$head[$h][0] = dol_buildpath("/nsmultismtp/framework/admin/config_module.php?namemodule=nsmultismtp", 1);
 	$head[$h][1] = nsmultismtpIcon('save', '#2E9E5B').$langs->trans("NsinfoCfgTab");
 	$head[$h][2] = 'configmodule';
 	$h++;
 
-	$head[$h][0] = dol_buildpath("/nsinfo/admin/changelog_module.php?namemodule=nsmultismtp", 1);
+	$head[$h][0] = dol_buildpath("/nsmultismtp/framework/admin/changelog_module.php?namemodule=nsmultismtp", 1);
 	$head[$h][1] = nsmultismtpIcon('code-branch', '#3879B2').$langs->trans("NSINFOChangeLog");
 	$head[$h][2] = 'changelog';
 	$h++;
 
 
-	$head[$h][0] = dol_buildpath("/nsinfo/admin/about_module.php?namemodule=nsmultismtp", 1);
+	$head[$h][0] = dol_buildpath("/nsmultismtp/framework/admin/about_module.php?namemodule=nsmultismtp", 1);
 	$head[$h][1] = nsmultismtpIcon('readme', '#14182B', 'brands').$langs->trans("About");
 	$head[$h][2] = 'about';
 	$h++;
@@ -140,8 +140,8 @@ function nsmultismtpExtrafieldsPrepareHead(&$total = 0)
  */
 function nsmultismtpIcon($name, $color, $style = 'solid', $class = 'paddingright pictofixedwidth valignmiddle')
 {
-	if (function_exists('nsinfoFaIcon')) {
-		return nsinfoFaIcon($name, $color, $style, $class);
+	if (function_exists('nsmultismtpfw_nsinfoFaIcon')) {
+		return nsmultismtpfw_nsinfoFaIcon($name, $color, $style, $class);
 	}
 	return '<i class="'.($style == 'brands' ? 'fab' : ($style == 'regular' ? 'far' : 'fas')).' fa-'.$name.' '.$class.'" style="color: '.$color.'"></i>';
 }

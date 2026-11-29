@@ -3,7 +3,7 @@
 ## Informations
 
 - Numéro du module : 136512
-- Dernière mise à jour : 25/11/2026
+- Dernière mise à jour : 29/11/2026
 - Éditeur : [NSINFO](https://www.ns-info.fr)
 - Thème : Eldy Menu
 - Licence : GPLv3
@@ -14,7 +14,7 @@
 - Version : 23.0.0
 - PHP : 7.4 - 8.3
 - Compatibilité : Dolibarr 20.0.0 - 24.0.x
-- NSINFO Framework : 24.0.7
+- NSINFO Framework : 24.0.7 (intégré au module)
 - Durée de garantie : 180 jours
 
 ## Liens
@@ -22,7 +22,6 @@
 - Support & Assistance : [Forum dolibarr.fr](https://dolibarr.fr) / Par mail à contact@ns-info.fr
 - Support déclaration : [Ticket](https://support.ns-info.fr/)
 - Documentation : [Wiki](https://www.ns-info.fr/)
-- Nsinfo Framework : [Télécharger Nsinfo](https://www.dolistore.com/product.php?id=713)
 - D'autres modules développés par NSINFO disponibles sur [Dolistore.com](https://www.dolistore.com/index.php?controller=search&orderby=position&orderway=desc&tag=&website=marketplace&search_query=NSINFO)
 
 ## Fonctionnalités
@@ -38,6 +37,15 @@ Nsmultismtp : Multi SMTP par utilisateur, sans aucune modification du Core.
 - **Fiche utilisateur** : onglet « Profil SMTP » (profil actif, état, création du profil) et menu « Mon profil SMTP »
 - **Droits** : consulter, créer et modifier, supprimer les profils de tous les utilisateurs, ou gérer seulement son propre profil (donné par défaut)
 
+## Sécurité des mots de passe
+
+- **Chiffrement** : le mot de passe SMTP est chiffré (AES-256, fonction de chiffrement de Dolibarr) dès son enregistrement, à la création comme à la modification ; il n'est jamais stocké en clair dans la base
+- **Déchiffrement** : uniquement au moment de l'envoi d'un mail ou d'un test de connexion, jamais pour l'affichage
+- **Formulaire** : le champ du mot de passe est toujours vide à l'affichage ; le laisser vide conserve le mot de passe enregistré, une case permet de l'effacer ; la fiche affiche seulement « •••••••• »
+- **Pas de double chiffrement** : modifier ou cloner un profil conserve le mot de passe chiffré tel quel
+- **Journaux** : seuls le profil et le serveur utilisés sont journalisés, jamais le mot de passe
+- **Clé de chiffrement** : clé unique de l'instance Dolibarr (fichier `conf.php`) ; si elle change (réinstallation, migration sans reprendre `conf.php`), les mots de passe enregistrés ne sont plus lisibles et doivent être ressaisis
+
 ## Traduction
 
 - Français
@@ -45,8 +53,7 @@ Nsmultismtp : Multi SMTP par utilisateur, sans aucune modification du Core.
 
 ## Installation
 
-**Prérequis : le framework NSINFO (module « NS INFO ») doit être installé et activé, version 24.0.7 ou supérieure.**
-Sans lui, l'activation du module est refusée avec un message d'erreur.
+**Framework NSINFO intégré au module** : aucun autre module à installer (le module « NS INFO » n'est plus nécessaire).
 
 ### Méthode :
 
