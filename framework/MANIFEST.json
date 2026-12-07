@@ -1,12 +1,12 @@
 {
  "files": {
-  "framework/VERSION": "33e9cf9908744a91a5dfc8952f8ba2d1f490e969ba834692f9067a3ce78f5d97",
-  "framework/admin/about_module.php": "61228a9126c0e35f1197a3e8aaddefe5040d63768b672dc2f720914986201ccd",
-  "framework/admin/changelog_module.php": "02dc4ffabe1aefbeb39aa7acfa5b69c180da493605397d59ae9e71eccd48ea05",
-  "framework/admin/config_module.php": "b028e716bce2165357b243223619aacec7eb71876af3a62d4b670fbfbb489751",
-  "framework/admin/trad_module.php": "ca2429753ecb01aa927071ef654f64d08557b2603482595b6b3ec55d0d9cf7b9",
-  "framework/css/nsfa.css.php": "35fb1cb2470cf87965e4d573d3da3216da11510aa3edb47773bd5710050c2549",
-  "framework/css/nsinfo.css.php": "ae640152cb3be35b0ba8cd097231cffc709909c1c80d6a155f5a9457f23ab9f2",
+  "framework/VERSION": "ed62201744ee77947a3c02c7a181cdf5de3c14ee9e34c68d6d6b8ec19a7d4766",
+  "framework/admin/about_module.php": "18a239826e6aae2db0af35b3e5bd96b4294c10cb5ce541571b0c69c5814d0b5a",
+  "framework/admin/changelog_module.php": "ab7b021984516c88e6ce3a55d7d7885fe458c780a5084442564fa8126bf0f6f4",
+  "framework/admin/config_module.php": "226bdedc449803f0fa62fb3b2023a72800372890397ecac0cdbe76c4330b33d3",
+  "framework/admin/trad_module.php": "e94333e269854d6447e2aaac0a46297e652aca99fc640d033faabc2e5fe1cc32",
+  "framework/css/nsfa.css.php": "a6e3f410c01a1687ea28a2e6d1d67292052b10bfd998ab015e0adbc0d4c9bc6e",
+  "framework/css/nsinfo.css.php": "664dc26078ab4adc4f292d73c5396f969c9f945d5c30bf5f52d6a3e1a2d08610",
   "framework/fontawesome/LICENSE.txt": "20c6f40715a567c97b80f6944beb8bb325835cab47ea7dcab89ee3b8e077eced",
   "framework/fontawesome/css/nsfa.css": "ad63cc3adcf93c9acd98ce49fcd7f363f964248c30edb1ce1c81bbb5ce78b310",
   "framework/fontawesome/webfonts/fa-brands-400.woff2": "ff66d1cfb67dbe3da432bbe36572cabfa4eef0e591303c2cba111474ba1d15bc",
@@ -15,17 +15,19 @@
   "framework/img/doli-pp.png": "18717de6f66ff30e240ffe16186293270ecc11627f391373545e14b684cc40b0",
   "framework/img/dolistore.png": "5623f6f0ca55ce7b0269a32101e9fd943385dd9059994e067c261778f987d315",
   "framework/img/nsinfo.png": "741c38782f51fdbed4a9e734a660021a8c4e71107e807048ed1d8ea44bb031e0",
-  "framework/js/modules/dropZone.js": "e281a84588a441900ecb6a2d322906f8fff497b4a3e28822cd199faa50d1ec16",
-  "framework/lib/nsmultismtpfw.lib.php": "58621ab59367e01e98fdfe005f462493e6a54d538a35ee9e788eea3cdc3bf348",
-  "langs/de_DE/nsmultismtpfw.lang": "4ca202dc62937de2ea2014fd58e17be1355db985c7c7e51e39550187c38f5148",
-  "langs/en_US/nsmultismtpfw.lang": "ce76ab8837c8066742421d7179ff179b70be7c8892213ef2449fa7236c78cee5",
-  "langs/es_ES/nsmultismtpfw.lang": "ec6a22e3e9ab896d61ff63ba3dbbf2baf46d47a889688f9818ba8256e8ab536a",
-  "langs/fr_FR/nsmultismtpfw.lang": "163b48e254fe9614cd733165d8800254b943bad48df8216be116e4f6cd6e7cca",
-  "langs/it_IT/nsmultismtpfw.lang": "2af5693bed7089b8de084ff56f1eadaef162cc7e8924e26083a7597b523db035"
+  "framework/js/modules/dropZone.js": "049c9011cb62d1b89209c68c702ecdaeaa642433c377fb8ee54c7bb992901c59",
+  "framework/lib/nsmultismtpfw.lib.php": "26c2a989c72a36df1a1cdd4c894650ed4c439320f816d72892a75dbec88354ce",
+  "langs/de_DE/nsmultismtpfw.lang": "c11b340c8c8c7cda11ab32eec222e58290b48ea682b038d17ba03f916e9a113e",
+  "langs/en_US/nsmultismtpfw.lang": "9bdbbf415bac252bc406fb71267b30e9ecba94ce4db422053b0ce9e6716026a6",
+  "langs/es_ES/nsmultismtpfw.lang": "87ff5574167667ced579234740d9aec49f8ffbb0bd7d7a1f54a399be7571c084",
+  "langs/fr_FR/nsmultismtpfw.lang": "0f202c9eff7944e16290907881c40c1192ccd11b21e37be306eea0a9971fd872",
+  "langs/it_IT/nsmultismtpfw.lang": "c3ffb9e676dfc2304dc5b5c7d507876181340b084f50ef517324af58571a5383"
  },
  "langs": {
   "de_DE": {
    "About": "Über",
+   "MAIN_MAIL_ADD_INLINE_IMAGES_IF_DATA": "E-Mails: in den Text eingefügte Bilder an die Nachricht anhängen (Signaturen)",
+   "MAIN_MAIL_ADD_INLINE_IMAGES_IF_IN_MEDIAS": "E-Mails: Bilder aus den Medien an die Nachricht anhängen",
    "ModuleNsinfoDesc": "Funktions-Framework für die NSINFO-Module und -Entwicklung",
    "ModuleNsinfoName": "NSINFO - Framework",
    "NSINFOAboutDesc1": "Dieses Modul wurde von <b><a href =\"https://www.ns-info.fr/\" target=\"_blank\">NSINFO SARL</a></b> entwickelt",
@@ -119,6 +121,8 @@
   },
   "en_US": {
    "About": "About",
+   "MAIN_MAIL_ADD_INLINE_IMAGES_IF_DATA": "E-mails: attach the images pasted into the text (signatures)",
+   "MAIN_MAIL_ADD_INLINE_IMAGES_IF_IN_MEDIAS": "E-mails: attach the images from the media directory",
    "ModuleNsinfoDesc": "Framework of functions for NSINFO modules and development",
    "ModuleNsinfoName": "NSINFO - Framework",
    "NSINFOAboutDesc1": "This module was developed by <b><a href =\"https://www.ns-info.fr/\" target=\"_blank\">NSINFO SARL</a></b>",
@@ -212,6 +216,8 @@
   },
   "es_ES": {
    "About": "Acerca de",
+   "MAIN_MAIL_ADD_INLINE_IMAGES_IF_DATA": "Correos: adjuntar al mensaje las imágenes pegadas en el texto (firmas)",
+   "MAIN_MAIL_ADD_INLINE_IMAGES_IF_IN_MEDIAS": "Correos: adjuntar al mensaje las imágenes de los medios",
    "ModuleNsinfoDesc": "Framework de funciones para los módulos y el desarrollo NSINFO",
    "ModuleNsinfoName": "NSINFO - Framework",
    "NSINFOAboutDesc1": "Este módulo ha sido desarrollado por <b><a href =\"https://www.ns-info.fr/\" target=\"_blank\">NSINFO SARL</a></b>",
@@ -305,6 +311,8 @@
   },
   "fr_FR": {
    "About": "À propos",
+   "MAIN_MAIL_ADD_INLINE_IMAGES_IF_DATA": "Courriels : joindre au message les images collées dans le texte (signatures)",
+   "MAIN_MAIL_ADD_INLINE_IMAGES_IF_IN_MEDIAS": "Courriels : joindre au message les images des médias",
    "ModuleNsinfoDesc": "Framework de fonctions liées aux modules et développement NSINFO",
    "ModuleNsinfoName": "NSINFO - Framework",
    "NSINFOAboutDesc1": "Ce module a été développé par <b><a href =\"https://www.ns-info.fr/\" target=\"_blank\">NSINFO SARL</a></b>",
@@ -398,6 +406,8 @@
   },
   "it_IT": {
    "About": "Informazioni",
+   "MAIN_MAIL_ADD_INLINE_IMAGES_IF_DATA": "E-mail: allegare al messaggio le immagini incollate nel testo (firme)",
+   "MAIN_MAIL_ADD_INLINE_IMAGES_IF_IN_MEDIAS": "E-mail: allegare al messaggio le immagini dei media",
    "ModuleNsinfoDesc": "Framework di funzioni per i moduli e lo sviluppo NSINFO",
    "ModuleNsinfoName": "NSINFO - Framework",
    "NSINFOAboutDesc1": "Questo modulo è stato sviluppato da <b><a href =\"https://www.ns-info.fr/\" target=\"_blank\">NSINFO SARL</a></b>",
@@ -490,9 +500,9 @@
    "SetDefault": "Valore predefinito"
   }
  },
- "nsinfo": "24.0.12",
+ "nsinfo": "24.0.13",
  "segments": {
-  "(en-tête)": "c19d002e7afbccb5655136ec146456e1bfacb76717d4ac77ef38c64a6b283142",
+  "(en-tête)": "bd7861dfa2893d81e1d23d2b86f8cfad3e18b5f00dada7d993a2f97095f712f8",
   "dolBuildUrl": "b08dbae82693ded81350193131ac88cc99d592c302d7aca0f844b96352f688be",
   "getDolDefaultContextPage": "5759ea59df41fd102cf0ece0853c5d78e860bd5274747059fd2e484ae14b973c",
   "isModEnabled": "c2691d758ca321aedf0773726eb2386841030e4e42b4e13f974df377fd59229c",

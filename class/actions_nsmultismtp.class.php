@@ -124,6 +124,8 @@ class ActionsNsmultismtp extends CommonHookActions
 		if (!isModEnabled('nsmultismtp') || !is_object($object) || !($object instanceof CMailFile)) {
 			return 0;
 		}
+		// Tout envoi SMTPs (par un profil ou non) : en-têtes des images en ligne conformes pour l'application Outlook
+		self::fixSmtps($object);
 
 		dol_include_once('/nsmultismtp/class/smtpprofile.class.php');
 		dol_include_once('/nsmultismtp/lib/nsmultismtp.lib.php');
@@ -163,6 +165,10 @@ class ActionsNsmultismtp extends CommonHookActions
 		// Configuration du profil, et pas de seconde copie automatique (déjà ajoutée aux destinataires cachés)
 		$override = $profile->getMailConf();
 		$override['MAIN_MAIL_AUTOCOPY_TO'] = '';
+		// Le profil parle SMTP directement (SMTPs, Swift Mailer) : fins de ligne CRLF obligatoires. MAIN_FIX_FOR_BUGGED_MTA (prévu pour
+		// la fonction mail() de PHP) passe Dolibarr en LF seul, notamment dans les images en ligne (base64) : l'application Outlook
+		// les affiche alors en carré à croix rouge, alors qu'Outlook Web les affiche
+		$override['MAIN_FIX_FOR_BUGGED_MTA'] = '';
 		$ctx = strtoupper((string) $object->sendcontext);
 		if ($ctx !== '') {
 			$override['MAIN_MAIL_SENDMODE_'.$ctx] = '';
@@ -173,6 +179,8 @@ class ActionsNsmultismtp extends CommonHookActions
 		if (!empty($object->smtps) && is_object($object->smtps) && method_exists($object->smtps, 'getMoreInHeader')) {
 			$moreinheader = (string) $object->smtps->getMoreInHeader();
 		}
+		// En-têtes supplémentaires du mail d'origine (Feedback-ID...) construits avec ses fins de ligne : remis en CRLF
+		$moreinheader = preg_replace("/(?<!\r)\n/", "\r\n", $moreinheader);
 
 		// Pièces jointes d'origine seulement : les images intégrées (src="data:image…" converties par Dolibarr en
 		// fichiers « cid ») sont recréées à partir du message ; reprises ici, elles partiraient aussi en pièces jointes
@@ -228,6 +236,7 @@ class ActionsNsmultismtp extends CommonHookActions
 		foreach (get_object_vars($newmail) as $key => $val) {
 			$object->$key = $val;
 		}
+		self::fixSmtps($object);
 
 		dol_syslog(__METHOD__.' mail routed by SMTP profile id='.$profile->id.' host='.$profile->smtp_host, LOG_DEBUG);
 
@@ -242,6 +251,24 @@ class ActionsNsmultismtp extends CommonHookActions
 		self::$current = array($object, (int) $profile->id);
 
 		return 0;
+	}
+
+	/**
+	 * Envoi SMTPs : l'objet SMTPs du mail est remplacé par NsmultismtpSMTPs, qui retire l'espace écrite par Dolibarr après
+	 * « Content-ID: <…> » (images en ligne affichées en croix rouge dans l'application Outlook) et complète multipart/related
+	 *
+	 * @param CMailFile $mail Mail
+	 * @return void
+	 */
+	private static function fixSmtps($mail)
+	{
+		if (empty($mail->smtps) || !is_object($mail->smtps) || get_class($mail->smtps) !== 'SMTPs') {
+			return;
+		}
+		dol_include_once('/nsmultismtp/class/nsmultismtpsmtps.class.php');
+		if (class_exists('NsmultismtpSMTPs')) {
+			$mail->smtps = NsmultismtpSMTPs::fromSmtps($mail->smtps);
+		}
 	}
 
 	/**

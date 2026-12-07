@@ -1,4 +1,4 @@
-# Provenance : framework NSINFO (module nsinfo 24.0.12), repris par framework.py : ne pas modifier ici (modifier nsinfo puis relancer « framework »)
+# Provenance : framework NSINFO (module nsinfo 24.0.13), repris par framework.py : ne pas modifier ici (modifier nsinfo puis relancer « framework »)
 # Seulement les clés utilisées par le module
 ModuleNsinfoName = NSINFO - Framework
 ModuleNsinfoDesc = Funktions-Framework für die NSINFO-Module und -Entwicklung
@@ -91,3 +91,5 @@ NsinfoCfgImportHelp = Nur Einstellungen, deren Name mit %s beginnt, werden impor
 NsinfoCfgCount = %s Einstellung(en) in diesem Modul gespeichert, davon %s sensibel (Passwort, Schlüssel, Token).
 NsinfoCfgShowDetail = Details der Einstellungen anzeigen (zur Auswahl der zu exportierenden)
 NsinfoTradScopeForced = Von diesem Modul vorgegebener Geltungsbereich (nicht änderbar).
+MAIN_MAIL_ADD_INLINE_IMAGES_IF_DATA=E-Mails: in den Text eingefügte Bilder an die Nachricht anhängen (Signaturen)
+MAIN_MAIL_ADD_INLINE_IMAGES_IF_IN_MEDIAS=E-Mails: Bilder aus den Medien an die Nachricht anhängen

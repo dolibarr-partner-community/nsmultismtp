@@ -79,6 +79,9 @@ $arrayofparameters = array(
 	'NSMULTISMTP_FORCE_FROM'		=> array('type' => 'bool', 'default' => 1, 'Tooltip' => 1),
 	'NSMULTISMTP_REPLYTO_ORIGINAL'	=> array('type' => 'bool', 'default' => 1, 'Tooltip' => 1),
 	'NSMULTISMTP_USE_SWIFTMAILER'	=> array('type' => 'bool', 'default' => 0, 'Tooltip' => 1),
+	// Constantes de Dolibarr : images des courriels jointes au message (cid) au lieu d'être laissées dans le texte (Outlook)
+	'MAIN_MAIL_ADD_INLINE_IMAGES_IF_DATA'		=> array('type' => 'bool', 'default' => 1, 'Tooltip' => 1),
+	'MAIN_MAIL_ADD_INLINE_IMAGES_IF_IN_MEDIAS'	=> array('type' => 'bool', 'default' => 0, 'Tooltip' => 1),
 	'TABFIN2'						=> array('type' => 'tabfin'),
 );
 

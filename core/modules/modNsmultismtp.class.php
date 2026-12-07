@@ -89,6 +89,9 @@ class modNsmultismtp extends DolibarrModules
 			array('NSMULTISMTP_ROUTE_TICKET', 'chaine', '1', 'Réponses aux tickets envoyées par le profil SMTP de l\'utilisateur', 0, 'current', 0),
 			array('NSMULTISMTP_FORCE_FROM', 'chaine', '1', 'Expéditeur remplacé par l\'adresse du profil', 0, 'current', 0),
 			array('NSMULTISMTP_REPLYTO_ORIGINAL', 'chaine', '1', 'Adresse d\'origine en adresse de réponse', 0, 'current', 0),
+			// Constante Dolibarr : images collées dans le texte (signatures) jointes au message ; sinon l'application Outlook les
+			// affiche en carré à croix rouge. Créée à l'activation si elle n'existe pas, jamais supprimée à la désactivation.
+			array('MAIN_MAIL_ADD_INLINE_IMAGES_IF_DATA', 'chaine', '1', 'Images data:base64 des courriels (signatures) jointes en ligne (cid) pour Outlook', 0, 'current', 0),
 		);
 
 		if (!isModEnabled("nsmultismtp")) {
