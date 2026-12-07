@@ -1,80 +1,22 @@
-# Copie générée par framework.py depuis nsinfo 24.0.7 : ne pas modifier ici (modifier nsinfo puis relancer « framework »)
-# Copyright (C) 2022-2024 Nicolas SILOBRE <contact@ns-info.fr>
-#
-# This program is free software: you can redistribute it and/or modify
-# it under the terms of the GNU General Public License as published by
-# the Free Software Foundation, either version 3 of the License, or
-# (at your option) any later version.
-#
-# This program is distributed in the hope that it will be useful,
-# but WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-# GNU General Public License for more details.
-#
-# You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <https://www.gnu.org/licenses/>.
-
-#
-# Générique
-#
-
-# Module label 'ModuleNsinfoName'
+# Provenance : framework NSINFO (module nsinfo 24.0.11), repris par framework.py : ne pas modifier ici (modifier nsinfo puis relancer « framework »)
+# Seulement les clés utilisées par le module
 ModuleNsinfoName = NSINFO - Framework
-# Module description 'ModuleNsinfoDesc'
 ModuleNsinfoDesc = Framework de fonctions liées aux modules et développement NSINFO
-NsinfoArea = Espace NS INFO
-
 NSINFOAboutDesc1=Ce module a été développé par <b><a href ="https://www.ns-info.fr/" target="_blank">NSINFO SARL</a></b>
 NSINFOAboutDesc2=<br>Documentation des modules <b><a href="https://www.ns-info.fr/documentation/" target="_blank">Wiki</a></b><br>Boutique <b><a href="https://store.ns-info.fr" target="_blank" style="color: #5A2D82;">store.ns-info.fr</a></b>
 NSINFOAboutDesc3=<br>Pour toute question commerciale ou technique ou un retour,
 NSINFOAboutDesc4=<br>Contactez-nous sur <b><a href="mailto:contact@ns-info.fr">contact@ns-info.fr</a></b> ou
 NSINFOAboutDesc45=<b>notre support</b>
-
 NSINFOAboutDescDolistore=Retrouver tous nos modules dans le
-
 NSINFOChangeLog=ChangeLog
-
-#
-# Page d'administration
-#
-NsinfoSetup = Configuration du module Nsinfo
-
-NsinfoSetupPage = NSINFO - Framework
-
 NSINFO_VERSIONMODULE=Afficher la version du module visible (si  possible)
-NSINFO_LASTVERSION=Désactiver la recherche de la version des modules
-
-
-#
-# Page À propos
-#
 About = À propos
-NsinfoAbout = À propos de Nsinfo
-NsinfoAboutPage = Page à propos de Nsinfo
-
-#
-# Page d'exemple
-#
-MyPageName = Nom de ma page
-
-#
-# Box d'exemple
-#
-MyWidget = Mon widget
-MyWidgetDescription = Description de mon widget
-
 SetDefault=Valeur par défaut
-
-
-
-NSINFO_CSSSTATUS=Forcer le CSS pour les status des objects
 NSINFO_MENUMINIMIZED_SUBMENU=Menu réduit : afficher les entrées des menus déroulants (actualiser la page avec Ctrl+F5 après changement)
-
 NSINFO_MinimizeMenu=Réduire le menu
 NSINFO_MaximizeMenu=Agrandir le menu
 NSINFO_DropZoneLabel=Déposez vos fichiers ici ou cliquez pour les choisir
 NSINFO_DropZoneSending=Envoi en cours…
-
 NsinfoTradTab = Traduction automatique
 NsinfoTradIntro = Choisissez une API de traduction : un bouton « Traduire » apparaît à côté de chaque champ à traduire. La langue de départ est la langue de l'utilisateur ; le texte traduit remplit le champ (à enregistrer avec Mettre à jour).
 NsinfoTradProvider = API de traduction
@@ -98,12 +40,6 @@ NsinfoTradDoc = Documentation de l'API
 NsinfoTradTest = Tester (français vers anglais)
 NsinfoTradNotConfigured = API de traduction non configurée : choisissez-en une et renseignez ses réglages (Réglages > Traduction automatique)
 NsinfoTradBadLanguages = Langues de départ et d'arrivée identiques ou non prises en charge
-NsinfoTradUserLangUnknown = La langue de l'utilisateur n'est pas l'une des 5 langues du module (anglais, français, allemand, italien, espagnol)
-NsinfoTradNotText = Ce champ n'est pas un texte
-NsinfoTradNoSource = Rien à traduire : le champ est vide dans la langue de départ (%s)
-NsinfoTradButton = Traduire depuis ma langue (%s)
-NsinfoTradShort = Traduire
-NsinfoTradDone = Texte traduit : à enregistrer avec Mettre à jour
 NsinfoTradCondDeepl = <ul><li>Offre <b>Free</b> : 500 000 caractères par mois gratuits ; une fois le quota atteint, la traduction est refusée jusqu'au mois suivant. Offre <b>Pro</b> : facturée à l'usage.</li><li>Le service utilise l'hôte <code>api-free.deepl.com</code> (Free) ou <code>api.deepl.com</code> (Pro) : l'offre choisie doit correspondre à la clé.</li><li>Les balises HTML sont conservées.</li><li>Une clé d'API s'obtient dans le compte DeepL API (la forme exacte d'une clé Free est à vérifier dans votre compte).</li></ul>
 NsinfoTradCondGoogle = <ul><li>Cloud Translation Basic (v2) : 500 000 caractères par mois gratuits, puis environ 20 $ par million de caractères (tarif à vérifier sur la page de prix de Google).</li><li>Un projet Google Cloud avec facturation activée est nécessaire, même pour le quota gratuit.</li><li>Authentification par clé d'API ; l'API Cloud Translation doit être activée dans le projet.</li><li>Les balises HTML sont conservées.</li></ul>
 NsinfoTradCondAzure = <ul><li>Niveau gratuit <b>F0</b> : 2 millions de caractères par mois ; au-delà, facturation à l'usage (environ 10 $ par million, source tierce à vérifier).</li><li>Un abonnement Azure et une ressource <i>Translator</i> sont nécessaires ; clé et région sont fournies par Azure Portal.</li><li>La traduction de documents n'est pas incluse dans le niveau gratuit (non utilisée ici).</li><li>Les balises HTML sont conservées.</li></ul>
@@ -132,16 +68,6 @@ NsinfoTradColorReset = Remettre le vert par défaut
 NsinfoTradFields = Champs avec le pictogramme
 NsinfoTradFieldsHelp = Le pictogramme n'apparaît que sur les champs cochés (aucun par défaut).
 NsinfoTradSubApi = API et affichage
-NsinfoDropTitle = Insérer du HTML : glissez-déposez un fichier ici
-NsinfoDropHelp = Fichier .html, .htm ou .txt, ou un texte glissé depuis un éditeur : son contenu remplace le code HTML ci-dessous.
-NsinfoDropButton = Choisir un fichier HTML
-NsinfoDropConfirm = Le code HTML actuel sera remplacé. Continuer ?
-NsinfoDropDone = Code HTML remplacé : à enregistrer
-NsinfoHtmlImport = Importer du code HTML
-NsinfoHtmlImportHelp = Le fichier HTML (.html, .htm ou .txt) remplace le code HTML de la structure.
-NsinfoHtmlImportDrop = Déposez le fichier HTML ici ou cliquez pour le choisir
-NsinfoHtmlImportEmpty = Fichier vide, trop gros (1 Mo au plus) ou illisible
-NsinfoHtmlImportDone = Code HTML remplacé par le fichier
 NsinfoResetDefault = Remettre par défaut
 NsinfoResetDefaultConfirm = Remettre ces réglages à leur valeur par défaut ?
 NsinfoDefaultsDiffer = %s réglage(s) différent(s) de la valeur par défaut.
@@ -164,24 +90,3 @@ NsinfoCfgImportHelp = Seuls les paramètres dont le nom commence par %s sont imp
 NsinfoCfgCount = %s paramètre(s) enregistré(s) dans ce module, dont %s sensible(s) (mot de passe, clé, jeton).
 NsinfoCfgShowDetail = Afficher le détail des paramètres (pour choisir ceux à exporter)
 NsinfoTradScopeForced = Portée imposée par ce module (non modifiable).
-
-# Onglet « Modules NS INFO »
-NsinfoModsTab = Modules NS INFO
-NsinfoModsHelp = %s modules NS INFO installés, dont %s activés. Recharger un module = le désactiver puis le réactiver (menus, droits, constantes et hooks remis à jour, réglages conservés) : à faire après chaque mise à jour.
-NsinfoModsReloadAll = Recharger les modules actifs
-NsinfoModsReloadAllConfirm = Désactiver puis réactiver les %s modules NS INFO activés ?
-NsinfoModsEnableAll = Activer les modules désactivés
-NsinfoModsEnableAllConfirm = Activer les %s modules NS INFO désactivés ?
-NsinfoModsReload = Recharger
-NsinfoModsReloadOne = Désactiver puis réactiver ce module
-NsinfoModsDisableConfirm = Désactiver le module %s ?
-NsinfoModsDone = %s module(s) traité(s)
-NsinfoModsErrors = Erreurs :
-NsinfoModsOn = Modules activés
-NsinfoModsOff = Modules désactivés
-NsinfoModsNsinfoRequired = Le module NSINFO - Framework ne peut pas être désactivé depuis cette page (les modules NS INFO en dépendent)
-NsinfoModsNotReenabled = module resté désactivé après le rechargement : l'activer à la main
-NsinfoModsDateInstall = Installation
-NsinfoModsDateUpdate = Mise à jour
-NsinfoModsDateReload = Réactivation
-NsinfoModsDir = Dossier

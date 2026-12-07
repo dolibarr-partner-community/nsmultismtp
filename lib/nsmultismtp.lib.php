@@ -21,8 +21,7 @@
  * \brief   Fichiers de bibliothèque avec les fonctions communes pour Nsmultismtp
  */
 
-dol_include_once('/nsmultismtp/framework/backport/backport.inc.php');
-dol_include_once('/nsmultismtp/framework/lib/nsinfo.lib.php');	// Framework NSINFO : fonctions de Dolibarr 23 utilisées par les pages générées par ModuleBuilder
+dol_include_once('/nsmultismtp/framework/lib/nsmultismtpfw.lib.php');
 
 /**
  * Prépare l'en-tête des pages d'administration
@@ -239,11 +238,16 @@ function nsmultismtpOauthTokenStatus($service)
 	if ($service === '' || !getDolGlobalString('OAUTH_'.$service.'_ID')) {
 		return -1;
 	}
+	// Nom du service calculé comme CMailFile au moment de l'envoi (fichier de rappel du fournisseur + nom du service)
+	require_once DOL_DOCUMENT_ROOT.'/core/lib/oauth.lib.php';
+	$supported = getSupportedOauth2Array();
 	$provider = preg_replace('/-.*$/', '', $service);
-	$name = (strpos($service, '-') !== false ? preg_replace('/^.*?-/', '', $service) : '');
-	$servicename = ucfirst(strtolower($provider == 'MICROSOFT2' ? 'microsoft2' : $provider)).($name !== '' ? '-'.$name : '');
-	$sql = "SELECT rowid FROM ".$db->prefix()."oauth_token WHERE service = '".$db->escape($servicename)."' AND entity = ".((int) $conf->entity);
-	$sql .= " AND tokenstring IS NOT NULL AND tokenstring <> ''";
+	$name = (strpos($service, '-') !== false ? preg_replace('/^.*-/', '', $service) : '');
+	$callback = empty($supported['OAUTH_'.$provider.'_NAME']['callbackfile']) ? strtolower($provider) : $supported['OAUTH_'.$provider.'_NAME']['callbackfile'];
+	$servicename = ucfirst(strtolower($callback)).($name !== '' ? '-'.$name : '');
+	// Jeton OAuth2 enregistré par Dolibarr (DoliStorage) dans la colonne token ; tokenstring sert aux autres services
+	$sql = "SELECT rowid FROM ".$db->prefix()."oauth_token WHERE service = '".$db->escape($servicename)."' AND entity IN (".getEntity('oauth_token').")";
+	$sql .= " AND ((token IS NOT NULL AND token <> '') OR (tokenstring IS NOT NULL AND tokenstring <> ''))";
 	$resql = $db->query($sql);
 	return ($resql && $db->num_rows($resql) > 0) ? 1 : 0;
 }

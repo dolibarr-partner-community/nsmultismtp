@@ -1,5 +1,5 @@
 <?php
-// Copie générée par framework.py depuis nsinfo 24.0.7 : ne pas modifier ici (modifier nsinfo puis relancer « framework »)
+// Provenance : framework NSINFO (module nsinfo 24.0.11), repris par framework.py : ne pas modifier ici (modifier nsinfo puis relancer « framework »)
 /* Copyright (C) 2024 Nicolas Silobre <nsilobre@ns-info.fr>
  *
  * This program is free software: you can redistribute it and/or modify
@@ -66,11 +66,11 @@ if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1))."/../main.inc.php")
 	$res = @include substr($tmp, 0, ($i + 1))."/../main.inc.php";
 }
 // Essaie main.inc.php avec un chemin relatif
+if (!$res && file_exists("../../main.inc.php")) {
+	$res = @include "../../main.inc.php";
+}
 if (!$res && file_exists("../../../main.inc.php")) {
 	$res = @include "../../../main.inc.php";
-}
-if (!$res && file_exists("../../../../main.inc.php")) {
-	$res = @include "../../../../main.inc.php";
 }
 if (!$res) {
 	die("Include of main fails");

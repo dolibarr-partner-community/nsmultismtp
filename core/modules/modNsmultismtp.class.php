@@ -201,6 +201,22 @@ class modNsmultismtp extends DolibarrModules
 		$this->menu[$r++] = array(
 			'fk_menu' => 'fk_mainmenu=home,fk_leftmenu=nsmultismtp',
 			'type' => 'left',
+			'titre' => 'NsmultismtpMenuMass',
+			'prefix' => img_picto('', 'fa-users-cog', 'class="pictofixedwidth valignmiddle marginrightonlyshort" style="color: #3879B2"'),
+			'mainmenu' => 'home',
+			'leftmenu' => 'nsmultismtp_smtpprofile_mass',
+			'url' => '/nsmultismtp/core/smtpprofile/smtpprofile_mass.php?mainmenu=home&leftmenu=nsmultismtp',
+			'langs' => 'nsmultismtp@nsmultismtp',
+			'position' => 1000 + $r,
+			'enabled' => 'isModEnabled("nsmultismtp")',
+			'perms' => '$user->hasRight("nsmultismtp", "smtpprofile", "write")',
+			'target' => '',
+			'user' => 0,
+			'object' => 'SmtpProfile'
+		);
+		$this->menu[$r++] = array(
+			'fk_menu' => 'fk_mainmenu=home,fk_leftmenu=nsmultismtp',
+			'type' => 'left',
 			'titre' => 'NsmultismtpMenuMine',
 			'prefix' => img_picto('', 'fa-user-cog', 'class="pictofixedwidth valignmiddle marginrightonlyshort" style="color: #3879B2"'),
 			'mainmenu' => 'home',
@@ -218,7 +234,7 @@ class modNsmultismtp extends DolibarrModules
 		/* BEGIN MODULEBUILDER LEFTMENU MYOBJECT */
 		/* END MODULEBUILDER LEFTMENU MYOBJECT */
 
-		dol_include_once('/nsmultismtp/framework/lib/nsinfo.lib.php');
+		dol_include_once('/nsmultismtp/framework/lib/nsmultismtpfw.lib.php');
 		if (function_exists('nsmultismtpfw_nsinfoMenuMinimize')) {
 			$this->menu[$r++] = nsmultismtpfw_nsinfoMenuMinimize('nsmultismtp', 0, 'isModEnabled("nsmultismtp")');
 		}

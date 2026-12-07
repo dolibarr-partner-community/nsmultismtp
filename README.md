@@ -3,7 +3,7 @@
 ## Informations
 
 - Numéro du module : 136512
-- Dernière mise à jour : 29/11/2026
+- Dernière mise à jour : 07/12/2026
 - Éditeur : [NSINFO](https://www.ns-info.fr)
 - Thème : Eldy Menu
 - Licence : GPLv3
@@ -11,10 +11,10 @@
 
 ### Version
 
-- Version : 23.0.0
+- Version : 23.0.1
 - PHP : 7.4 - 8.3
 - Compatibilité : Dolibarr 20.0.0 - 24.0.x
-- NSINFO Framework : 24.0.7 (intégré au module)
+- NSINFO Framework : 24.0.11 (intégré au module)
 - Durée de garantie : 180 jours
 
 ## Liens
@@ -33,6 +33,7 @@ Nsmultismtp : Multi SMTP par utilisateur, sans aucune modification du Core.
 - **Mails acheminés au choix** (réglages) : mails des éléments, réponses aux tickets, notifications automatiques, campagnes d'e-mailing, autres mails ; le mail « mot de passe oublié » garde toujours la configuration générale
 - **Expéditeur** : remplacé par l'adresse du profil (les fournisseurs refusent un autre expéditeur), avec le nom choisi dans le formulaire, l'adresse d'origine en adresse de réponse
 - **Fournisseurs préréglés** : Gmail, Google Workspace, Microsoft 365, Outlook.com, OVH (MX Plan, Email Pro, Exchange), IONOS, Orange, Free, SFR, La Poste, Gandi, Infomaniak, o2switch, Yahoo, Zoho, iCloud, Brevo et tout autre serveur : un clic sur la tuile du fournisseur remplit serveur, port, sécurité et authentification, avec ce qu'il faut pour se connecter (mot de passe d'application, OAuth2…) et les liens vers les interfaces du fournisseur et de Dolibarr
+- **Création en masse** : réglages communs (fournisseur, serveur, port, sécurité, authentification) choisis une fois, puis un profil par utilisateur coché (filtre par groupe), avec l'e-mail et le nom de l'utilisateur comme adresse et nom d'expéditeur, modifiables ; identifiant et mot de passe facultatifs par utilisateur
 - **Tests** : bouton « Tester la connexion » (connexion, chiffrement et authentification, sans envoi) et envoi d'un mail de test ; dernier test, dernier envoi, nombre de mails envoyés et dernière erreur affichés sur la fiche
 - **Fiche utilisateur** : onglet « Profil SMTP » (profil actif, état, création du profil) et menu « Mon profil SMTP »
 - **Droits** : consulter, créer et modifier, supprimer les profils de tous les utilisateurs, ou gérer seulement son propre profil (donné par défaut)

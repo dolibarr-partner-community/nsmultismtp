@@ -43,7 +43,7 @@ require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.formother.class.php';
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.form.class.php';
 dol_include_once('/nsmultismtp/lib/nsmultismtp.lib.php');
-dol_include_once('/nsmultismtp/framework/lib/setup.lib.php');
+dol_include_once('/nsmultismtp/framework/lib/nsmultismtpfw.lib.php');
 
 // Traductions
 $langs->loadLangs(array("admin", "nsmultismtpfw@nsmultismtp", "nsmultismtp@nsmultismtp"));

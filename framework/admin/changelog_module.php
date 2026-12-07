@@ -1,5 +1,5 @@
 <?php
-// Copie générée par framework.py depuis nsinfo 24.0.7 : ne pas modifier ici (modifier nsinfo puis relancer « framework »)
+// Provenance : framework NSINFO (module nsinfo 24.0.11), repris par framework.py : ne pas modifier ici (modifier nsinfo puis relancer « framework »)
 /* Copyright (C) 2004-2017 Laurent Destailleur  <eldy@users.sourceforge.net>
  * Copyright (C) 2021-2024 Nicolas SILOBRE <contact@ns-info.fr>
  *
@@ -18,9 +18,9 @@
  */
 
 /**
- * \file    dpersoplus/admin/about.php
- * \ingroup dpersoplus
- * \brief   Page À propos du module dpersoplus.
+ * \file    nsinfo/admin/changelog_module.php
+ * \ingroup nsinfo
+ * \brief   Page ChangeLog du module Nsinfo.
  */
 
 // Charge l’environnement Dolibarr
@@ -33,16 +33,15 @@ while ($i > 0 && $j > 0 && isset($tmp[$i]) && isset($tmp2[$j]) && $tmp[$i] == $t
 if (!$res && $i > 0 && file_exists(substr($tmp, 0, ($i + 1))."/main.inc.php")) $res = @include substr($tmp, 0, ($i + 1))."/main.inc.php";
 if (!$res && $i > 0 && file_exists(dirname(substr($tmp, 0, ($i + 1)))."/main.inc.php")) $res = @include dirname(substr($tmp, 0, ($i + 1)))."/main.inc.php";
 // Essaie main.inc.php avec un chemin relatif
+if (!$res && file_exists("../../main.inc.php")) $res = @include "../../main.inc.php";
 if (!$res && file_exists("../../../main.inc.php")) $res = @include "../../../main.inc.php";
-if (!$res && file_exists("../../../../main.inc.php")) $res = @include "../../../../main.inc.php";
 if (!$res) die("Include of main fails");
 
 // Bibliothèques
 require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
 require_once DOL_DOCUMENT_ROOT.'/core/lib/functions2.lib.php';
 
-dol_include_once('/nsmultismtp/framework/lib/nsinfo.lib.php');
-dol_include_once('/nsmultismtp/framework/lib/setup.lib.php');
+dol_include_once('/nsmultismtp/framework/lib/nsmultismtpfw.lib.php');
 
 
 

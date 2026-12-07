@@ -1,5 +1,10 @@
 # CHANGELOG NSMULTISMTP FOR [DOLIBARR ERP CRM](https://www.dolibarr.org)
 
+## 23.0.1 - 07/12/2026
+- Création de profils SMTP en masse (menu « Création en masse » et bouton de la liste des profils) : choix d'abord des réglages communs (fournisseur, serveur, port, sécurité, authentification), puis des utilisateurs à cocher, filtrables par groupe ; l'adresse d'expédition et le nom de l'expéditeur reprennent l'e-mail et le nom de chaque utilisateur et restent modifiables, identifiant et mot de passe facultatifs par utilisateur ; les utilisateurs qui ont déjà un profil actif sont ignorés
+- Correction : le jeton OAuth2 généré dans Dolibarr (Microsoft, Google) n'était pas trouvé (test de connexion et fiche du profil en « Aucun jeton »)
+- Framework NSINFO intégré mis à jour (24.0.11)
+
 ## 23.0.0 - 25/11/2026
 - Version initiale : profils SMTP par utilisateur (fournisseur, adresse et nom d'expéditeur, serveur, port, sécurité, identifiant, mot de passe chiffré ou OAuth2 par les services OAuth de Dolibarr), un seul profil actif par utilisateur, boutons « Désactiver » et « Activer »
 - Les mails envoyés depuis un élément de Dolibarr par un utilisateur qui a un profil actif partent par le serveur SMTP de son profil, quelle que soit la configuration générale des e-mails ; sans profil, rien ne change

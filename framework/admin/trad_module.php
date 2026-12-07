@@ -1,5 +1,5 @@
 <?php
-// Copie générée par framework.py depuis nsinfo 24.0.7 : ne pas modifier ici (modifier nsinfo puis relancer « framework »)
+// Provenance : framework NSINFO (module nsinfo 24.0.11), repris par framework.py : ne pas modifier ici (modifier nsinfo puis relancer « framework »)
 /* Copyright (C) 2026 Nicolas Silobre <contact@ns-info.fr>
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,7 +18,7 @@
 
 /**
  * \file    nsinfo/admin/trad_module.php
- * \ingroup toolsdolistore
+ * \ingroup nsinfo
  * \brief   Réglage de la traduction automatique, partagé par les modules NS INFO : page appelée avec ?namemodule=<module> (API de traduction choisie dans une liste, ses réglages et ses conditions d'utilisation)
  */
 
@@ -27,19 +27,18 @@ $res = 0;
 if (!$res && !empty($_SERVER["CONTEXT_DOCUMENT_ROOT"])) {
 	$res = @include $_SERVER["CONTEXT_DOCUMENT_ROOT"]."/main.inc.php";
 }
+if (!$res && file_exists("../../main.inc.php")) {
+	$res = @include "../../main.inc.php";
+}
 if (!$res && file_exists("../../../main.inc.php")) {
 	$res = @include "../../../main.inc.php";
-}
-if (!$res && file_exists("../../../../main.inc.php")) {
-	$res = @include "../../../../main.inc.php";
 }
 if (!$res) {
 	die("Include of main fails");
 }
 
 require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
-dol_include_once('/nsmultismtp/framework/lib/nsinfo.lib.php');
-dol_include_once('/nsmultismtp/framework/lib/autotrad.lib.php');
+dol_include_once('/nsmultismtp/framework/lib/nsmultismtpfw.lib.php');
 
 /**
  * @var Conf $conf
@@ -152,7 +151,7 @@ if ($hasfields) {
 	$subhead = array();
 	$subhead[0] = array(dol_buildpath('/nsmultismtp/framework/admin/trad_module.php', 1).'?namemodule='.$namemodule.'&subtab=api', nsmultismtpfw_nsinfoFaIcon('plug', '#2E9E5B', 'solid', 'paddingright pictofixedwidth valignmiddle').$langs->trans('NsinfoTradSubApi'), 'api');
 	$subhead[1] = array(dol_buildpath('/nsmultismtp/framework/admin/trad_module.php', 1).'?namemodule='.$namemodule.'&subtab=fields', nsmultismtpfw_nsinfoFaIcon('list-check', '#3879B2', 'solid', 'paddingright pictofixedwidth valignmiddle').$langs->trans('NsinfoTradFields'), 'fields');
-	dol_include_once('/nsmultismtp/framework/lib/setup.lib.php');
+	dol_include_once('/nsmultismtp/framework/lib/nsmultismtpfw.lib.php');
 	nsmultismtpfw_nsinfoVerticalTabsStart($subhead, $subtab);
 }
 

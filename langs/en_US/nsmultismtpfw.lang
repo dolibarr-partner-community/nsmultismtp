@@ -1,77 +1,22 @@
-# Copie générée par framework.py depuis nsinfo 24.0.7 : ne pas modifier ici (modifier nsinfo puis relancer « framework »)
-# Copyright (C) 2022-2024 Nicolas SILOBRE <contact@ns-info.fr>
-#
-# This program is free software: you can redistribute it and/or modify
-# it under the terms of the GNU General Public License as published by
-# the Free Software Foundation, either version 3 of the License, or
-# (at your option) any later version.
-#
-# This program is distributed in the hope that it will be useful,
-# but WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-# GNU General Public License for more details.
-#
-# You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <https://www.gnu.org/licenses/>.
-
-#
-# Generic
-#
-
-# Module label 'ModuleNsinfoName'
+# Provenance : framework NSINFO (module nsinfo 24.0.11), repris par framework.py : ne pas modifier ici (modifier nsinfo puis relancer « framework »)
+# Seulement les clés utilisées par le module
 ModuleNsinfoName = NSINFO - Framework
-# Module description 'ModuleNsinfoDesc'
 ModuleNsinfoDesc = Framework of functions for NSINFO modules and development
-NsinfoArea = NS INFO area
-
 NSINFOAboutDesc1=This module was developed by <b><a href ="https://www.ns-info.fr/" target="_blank">NSINFO SARL</a></b>
 NSINFOAboutDesc2=<br>Modules documentation <b><a href="https://www.ns-info.fr/documentation/" target="_blank">Wiki</a></b><br>Shop <b><a href="https://store.ns-info.fr" target="_blank" style="color: #5A2D82;">store.ns-info.fr</a></b>
 NSINFOAboutDesc3=<br>For any commercial or technical question or feedback,
 NSINFOAboutDesc4=<br>Contact us at <b><a href="mailto:contact@ns-info.fr">contact@ns-info.fr</a></b> or
 NSINFOAboutDesc45=<b>our support</b>
-
 NSINFOAboutDescDolistore=Find all our modules on the
-
 NSINFOChangeLog=ChangeLog
-
-#
-# Admin page
-#
-NsinfoSetup = Nsinfo module setup
-
-NsinfoSetupPage = NSINFO - Framework
-
 NSINFO_VERSIONMODULE=Show the module version (if possible)
-NSINFO_LASTVERSION=Disable the search for the modules version
-
-#
-# About page
-#
 About = About
-NsinfoAbout = About Nsinfo
-NsinfoAboutPage = Nsinfo about page
-
-#
-# Sample page
-#
-MyPageName = My page name
-
-#
-# Sample widget
-#
-MyWidget = My widget
-MyWidgetDescription = My widget description
-
 SetDefault=Default value
-
-NSINFO_CSSSTATUS=Force the CSS for the objects status
 NSINFO_MENUMINIMIZED_SUBMENU=Collapsed menu: show the entries of the drop-down menus (refresh the page with Ctrl+F5 after a change)
-
 NSINFO_MinimizeMenu=Collapse the menu
 NSINFO_MaximizeMenu=Expand the menu
 NSINFO_DropZoneLabel=Drop your files here or click to choose them
 NSINFO_DropZoneSending=Uploading…
-
 NsinfoTradTab = Automatic translation
 NsinfoTradIntro = Choose a translation API: a "Translate" button appears next to each field to translate. The source language is the language of the user; the translated text fills the field (to save with Update).
 NsinfoTradProvider = Translation API
@@ -95,12 +40,6 @@ NsinfoTradDoc = API documentation
 NsinfoTradTest = Test (French to English)
 NsinfoTradNotConfigured = Translation API not set up: choose one and fill in its settings (Setup > Automatic translation)
 NsinfoTradBadLanguages = Source and target languages are the same or not supported
-NsinfoTradUserLangUnknown = The language of the user is not one of the 5 languages of the module (English, French, German, Italian, Spanish)
-NsinfoTradNotText = This field is not a text
-NsinfoTradNoSource = Nothing to translate: the field is empty in the source language (%s)
-NsinfoTradButton = Translate from my language (%s)
-NsinfoTradShort = Translate
-NsinfoTradDone = Text translated: save it with Update
 NsinfoTradCondDeepl = <ul><li><b>Free</b> plan: 500,000 characters per month at no cost; once the quota is reached, translation is refused until the next month. <b>Pro</b> plan: billed on usage.</li><li>The service uses the host <code>api-free.deepl.com</code> (Free) or <code>api.deepl.com</code> (Pro): the plan chosen must match the key.</li><li>HTML tags are kept.</li><li>An API key is obtained in the DeepL API account (check the exact form of a Free key in your account).</li></ul>
 NsinfoTradCondGoogle = <ul><li>Cloud Translation Basic (v2): 500,000 characters per month free, then about $20 per million characters (check Google's pricing page).</li><li>A Google Cloud project with billing enabled is required, even for the free quota.</li><li>Authentication by API key; the Cloud Translation API must be enabled in the project.</li><li>HTML tags are kept.</li></ul>
 NsinfoTradCondAzure = <ul><li><b>F0</b> free tier: 2 million characters per month; beyond that, pay-as-you-go (about $10 per million, third-party source to check).</li><li>An Azure subscription and a <i>Translator</i> resource are required; key and region come from the Azure Portal.</li><li>Document translation is not included in the free tier (not used here).</li><li>HTML tags are kept.</li></ul>
@@ -129,16 +68,6 @@ NsinfoTradColorReset = Back to the default green
 NsinfoTradFields = Fields with the picto
 NsinfoTradFieldsHelp = The picto appears only on the ticked fields (none by default).
 NsinfoTradSubApi = API and display
-NsinfoDropTitle = Insert HTML: drag and drop a file here
-NsinfoDropHelp = .html, .htm or .txt file, or a text dragged from an editor: its content replaces the HTML code below.
-NsinfoDropButton = Choose an HTML file
-NsinfoDropConfirm = The current HTML code will be replaced. Continue?
-NsinfoDropDone = HTML code replaced: save it
-NsinfoHtmlImport = Import HTML code
-NsinfoHtmlImportHelp = The HTML file (.html, .htm or .txt) replaces the HTML code.
-NsinfoHtmlImportDrop = Drop the HTML file here or click to choose it
-NsinfoHtmlImportEmpty = Empty, too big (1 MB at most) or unreadable file
-NsinfoHtmlImportDone = HTML code replaced by the file
 NsinfoResetDefault = Reset to default
 NsinfoResetDefaultConfirm = Reset these settings to their default value?
 NsinfoDefaultsDiffer = %s setting(s) differ from the default value.
@@ -161,24 +90,3 @@ NsinfoCfgImportHelp = Only the settings whose name starts with %s are imported; 
 NsinfoCfgCount = %s setting(s) saved in this module, including %s sensitive (password, key, token).
 NsinfoCfgShowDetail = Show the detail of the settings (to choose the ones to export)
 NsinfoTradScopeForced = Scope imposed by this module (cannot be changed).
-
-# Onglet « Modules NS INFO »
-NsinfoModsTab = NS INFO modules
-NsinfoModsHelp = %s NS INFO modules installed, %s enabled. Reloading a module = disabling then enabling it again (menus, permissions, constants and hooks refreshed, settings kept): do it after each update.
-NsinfoModsReloadAll = Reload enabled modules
-NsinfoModsReloadAllConfirm = Disable then enable again the %s enabled NS INFO modules?
-NsinfoModsEnableAll = Enable disabled modules
-NsinfoModsEnableAllConfirm = Enable the %s disabled NS INFO modules?
-NsinfoModsReload = Reload
-NsinfoModsReloadOne = Disable then enable this module again
-NsinfoModsDisableConfirm = Disable module %s?
-NsinfoModsDone = %s module(s) processed
-NsinfoModsErrors = Errors:
-NsinfoModsOn = Enabled modules
-NsinfoModsOff = Disabled modules
-NsinfoModsNsinfoRequired = The NSINFO - Framework module cannot be disabled from this page (NS INFO modules depend on it)
-NsinfoModsNotReenabled = module left disabled after the reload: enable it manually
-NsinfoModsDateInstall = Installation
-NsinfoModsDateUpdate = Update
-NsinfoModsDateReload = Reactivation
-NsinfoModsDir = Folder

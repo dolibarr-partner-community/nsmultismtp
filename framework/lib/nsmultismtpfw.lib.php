@@ -1,139 +1,954 @@
 <?php
-// Copie générée par framework.py depuis nsinfo 24.0.7 : ne pas modifier ici (modifier nsinfo puis relancer « framework »)
-/* Copyright (C) 2021-2024 Nicolas Silobre <nsilobre@ns-info.fr>
- * Lib permettant de mettre en forme les setups
- */
-
 /**
- * @param $elementtype
- * @param $type
- * @return array|int
- * @throws Exception
- * return array()
+ * \file    nsmultismtp/framework/lib/nsmultismtpfw.lib.php
+ * \brief   Fonctions du framework NSINFO utilisées par le module nsmultismtp (seulement celles-ci).
+ *          Provenance : framework NSINFO (module nsinfo 24.0.11), repris par framework.py : ne pas modifier ici (modifier nsinfo puis relancer « framework »)
  */
-// Pictos Font Awesome 7 du framework (nsinfoFaIcon)
-if (!function_exists('nsmultismtpfw_nsinfoFaIcon')) {
-	dol_include_once('/nsmultismtp/framework/lib/nsinfo.lib.php');
+
+// Provenance : nsinfo/lib/autotrad.lib.php (nsinfo 24.0.11)
+require_once DOL_DOCUMENT_ROOT.'/core/lib/geturl.lib.php';
+
+// Provenance : nsinfo/backport/functions.lib.php, fonction getDolDefaultContextPage (nsinfo 24.0.11) : rattrapage, défini seulement si Dolibarr ne l'a pas
+if (!function_exists('getDolDefaultContextPage')) {
+	/**
+	 * Return the default context page string
+	 *
+	 * @param	string		$s					Page path
+	 * @return 	string							Value returned
+	 */
+	function getDolDefaultContextPage($s)
+	{
+		return str_replace('_', '', basename(dirname($s)).basename($s, '.php'));
+	}
 }
 
-function nsmultismtpfw_nsinfofieldlist($elementtype, $type = '')
-{
-    global $conf;
+// Provenance : nsinfo/backport/functions.lib.php, fonction dolBuildUrl (nsinfo 24.0.11) : rattrapage, défini seulement si Dolibarr ne l'a pas
+if (!function_exists('dolBuildUrl')) {
+	/**
+	 * Return path of url.
+	 *
+	 * @param	string							$url				Relative path to file
+	 * @param	array<string,int|float|string>	$params     		params for the http query
+	 * @param	bool							$addtoken			does we need to add token
+	 * @return string												path
+	 */
+	function dolBuildUrl($url, $params = [], $addtoken = false)
+	{
+		global $db, $hookmanager;
 
-    if ($type == 'name') $sql = "SELECT name as id, label as label ";
-    else $sql = "SELECT rowid as id, label as label ";
-    $sql .= " FROM " . MAIN_DB_PREFIX . "extrafields where elementtype = '" . $elementtype . "' AND entity = " . $conf->entity;
-    dol_syslog("NSINFO requête $sql", LOG_DEBUG);
-    $liste = nsmultismtpfw_nsinfosqlarray($sql, 1);
+		if (!is_object($hookmanager)) {
+			include_once DOL_DOCUMENT_ROOT . '/core/class/hookmanager.class.php';
+			$hookmanager = new HookManager($db);
+		}
+		if ((!isset($params['mainmenu']) || empty($params['mainmenu'])) && GETPOSTISSET('mainmenu')) {
+			$params = array_merge($params, ['mainmenu' => (GETPOST('mainmenu', 'restricthtml'))]);
+		}
+		if ((!isset($params['leftmenu'])/*  || empty($params['leftmenu']) */) && GETPOSTISSET('leftmenu')) { // do not fill leftmenu if we have leftmenu=
+			$params = array_merge($params, ['leftmenu' => (GETPOST('leftmenu', 'restricthtml'))]);
+		}
+		$parameters = [
+			'path' => &$url,
+			'params' => &$params,
+			'addtoken' => &$addtoken,
+		];
+		$hookmanager->executeHooks('buildurl', $parameters);
+		if ($addtoken) {
+			$params = array_merge($params, ['token' => newToken()]);
+		}
+		// TODO TO REMOVE
+		if (getDolGlobalString('MAIN_DEBUG_DOL_BUILDURL')) {
+			$params = array_merge($params, ['debug' => 'debug']);
+		}
+		if ($params) {
+			$url .= '?' . http_build_query($params);
+		}
 
-    return $liste;
+		return $url;
+	}
 }
 
-function nsmultismtpfw_listCat($typecat)
-{
-    global $db;
-
-    $res = array();
-    $sql = "SELECT rowid, label FROM " . MAIN_DB_PREFIX . "categorie WHERE type = " . $typecat;
-//	$list = nsmultismtpfw_nsinfosqlarray($sql);
-    $resql = $db->query($sql);
-    if ($resql) {
-        $num = $db->num_rows($resql);
-        $i = 0;
-        while ($i < $num && $num) {
-            $obj = $db->fetch_object($resql);
-            $res[$obj->rowid] = $obj->label;
-            $i++;
-        }
-    }
-    $db->free($resql);
-    return $res;
-}
-
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradContext (nsinfo 24.0.11)
 /**
- *  Exécute une requête SQL et renvoie un tableau d’objets
- *  pour mode = 1, sql est id => libellé
- *  mode= 2 renvoie une liste unique d'id sql select xxx as id
- *  mode = 3 une liste d'objets indexé sur une colonne id
- * @param $sql
- * @param $mode
- * @return array|int
- * @throws Exception
+ * Module dont les réglages de traduction sont utilisés (le module qui appelle les fonctions de cette bibliothèque). Les réglages sont soit
+ * communs à tous les modules (par défaut) ou propres au module (option de la page de réglage, constante NSINFO_TRAD_SCOPE_<MODULE>).
+ * À appeler une fois au début de la page / du script ajax d'un module, avant les autres fonctions.
+ *
+ * @param	string|null	$module		Code du module (null = lit seulement le module courant)
+ * @return	string					Code du module courant ('' = aucun, réglages communs)
  */
-function nsmultismtpfw_nsinfosqlarray($sql, $mode = 0)
+function nsmultismtpfw_nsinfoTradContext($module = null)
 {
-    global $db;
+	static $current = '';
 
-    $resql = $db->query($sql);
-    if (!$resql) {
-        dol_syslog(basename(__FILE__) . "::" . __FUNCTION__ . ":: erreur sql " . $sql, LOG_ERR);
-        return -1;
-    }
-    $list = array();
-    while ($obj = $db->fetch_object($resql)) {
-        if ($mode == 1) $list[$obj->id] = $obj->label;
-        elseif ($mode == 2) $list[] = $obj->id; // obtenir une liste d'ids
-        elseif ($mode == 3) $list[$obj->id] = $obj;
-        else $list[] = $obj; // classique tableau d'objet
-    }
-    $db->free($sql);
-    return $list;
+	if ($module !== null) {
+		$current = preg_replace('/[^a-z0-9_]/', '', strtolower($module));
+	}
+
+	return $current;
 }
 
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradForcedScope (nsinfo 24.0.11)
 /**
- * @param $id
- * @return string
+ * Périmètre imposé par le module : sa fonction <module>TradScope() (fichier /<module>/lib/<module>.lib.php) renvoie 'global' (réglages communs à tous
+ * les modules) ou 'module' (réglages propres). Sans cette fonction, le périmètre est choisi dans la page de réglage.
+ *
+ * @param	string	$module		Code du module ('' = le module courant)
+ * @return	string				'global', 'module' ou '' (non imposé)
  */
-function nsmultismtpfw_nsinfoReturnName($id)
+function nsmultismtpfw_nsinfoTradForcedScope($module = '')
 {
-    global $db, $conf;
+	$module = $module !== '' ? preg_replace('/[^a-z0-9_]/', '', strtolower($module)) : nsmultismtpfw_nsinfoTradContext();
+	if ($module === '' || $module === 'nsinfo') {
+		return '';
+	}
+	if (!function_exists($module.'TradScope') && $module != 'factory') {
+		dol_include_once('/'.$module.'/lib/'.$module.'.lib.php');
+	}
+	$scope = function_exists($module.'TradScope') ? call_user_func($module.'TradScope') : '';
 
-    $result = '';
-    $sql = "SELECT name FROM " . MAIN_DB_PREFIX . "extrafields WHERE rowid = " . $id;
-    $resql = $db->query($sql);
-    if ($resql) {
-        $obj = $db->fetch_object($resql);
-        $result = $obj->name;
-    }
-    $db->free($sql);
-    return $result;
+	return in_array($scope, array('global', 'module'), true) ? $scope : '';
 }
 
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradIsModuleScope (nsinfo 24.0.11)
 /**
- * Retourne la liste des modèles de mail liée aux commandes client / fournisseur
- * @param $user
- * @param $outputlangs
- * @return array|int
+ * Le réglage du module est-il propre (non commun à tous les modules) ?
+ * Le module peut imposer son périmètre (nsmultismtpfw_nsinfoTradForcedScope()), sinon c'est le choix fait dans la page de réglage.
+ *
+ * @param	string	$module		Code du module ('' = le module courant)
+ * @return	bool
  */
-function nsmultismtpfw_Listmodelmail($user, $typecmde, $outputlangs)
+function nsmultismtpfw_nsinfoTradIsModuleScope($module = '')
 {
-    global $langs, $db;
+	$module = $module !== '' ? preg_replace('/[^a-z0-9_]/', '', strtolower($module)) : nsmultismtpfw_nsinfoTradContext();
+	if ($module === '' || $module === 'nsinfo') {
+		return false;
+	}
+	$forced = nsmultismtpfw_nsinfoTradForcedScope($module);
 
-    require_once DOL_DOCUMENT_ROOT . '/core/class/html.formmail.class.php';
-
-    $listemodel = new FormMail($db);
-    $result = $listemodel->fetchAllEMailTemplate($typecmde, $user, $outputlangs);
-
-    if ($result > 0) {
-        $modelmail_array[0] = '';
-        foreach ($listemodel->lines_model as $line) {
-            $reg = array();
-            if (preg_match('/\((.*)\)/', $line->label, $reg)) {
-                $labeltouse = $langs->trans($reg[1]);
-            } else {
-                $labeltouse = $line->label;
-            }
-
-            // On échappe $labeltouse pour le stocker dans $modelmail_array.
-            $modelmail_array[$line->id] = dol_escape_htmltag($labeltouse);
-            if ($line->lang) {
-                $modelmail_array[$line->id] .= ' ' . picto_from_langcode($line->lang);
-            }
-        }
-        return $modelmail_array;
-    } else return 0;
+	return $forced !== '' ? ($forced == 'module') : (getDolGlobalString('NSINFO_TRAD_SCOPE_'.strtoupper($module)) === 'module');
 }
 
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradPrefix (nsinfo 24.0.11)
+/**
+ * Préfixe des constantes des réglages : NSINFO_TRAD_ (communs à tous les modules) ou NSINFO_TRAD_<MODULE>_ (propre au module)
+ *
+ * @param	string	$module		Code du module ('' = le module courant)
+ * @return	string
+ */
+function nsmultismtpfw_nsinfoTradPrefix($module = '')
+{
+	$module = $module !== '' ? preg_replace('/[^a-z0-9_]/', '', strtolower($module)) : nsmultismtpfw_nsinfoTradContext();
+
+	return nsmultismtpfw_nsinfoTradIsModuleScope($module) ? 'NSINFO_TRAD_'.strtoupper($module).'_' : 'NSINFO_TRAD_';
+}
+
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradProviders (nsinfo 24.0.11)
+/**
+ * Fournisseurs de traduction automatique, avec les réglages dont chacun a besoin et ses conditions d'utilisation
+ *
+ * Réglages : name (suffixe de la constante NSINFO_TRAD_<PROVIDER>_<NAME>), label (clé de langue), type (text, password,
+ * select), required, default, help (clé de langue), options (pour select).
+ * Les conditions (quota gratuit, limites, éléments nécessaires) sont des clés de langue NsinfoTrad<Provider>Cond, rédigées à partir de la
+ * documentation de chaque fournisseur.
+ *
+ * @return	array<string,array<string,mixed>>
+ */
+function nsmultismtpfw_nsinfoTradProviders()
+{
+	return array(
+		'deepl' => array(
+			'label' => 'DeepL API Free / Pro', 'picto' => 'fa-language', 'color' => '#0F2B46', 'doc' => 'https://developers.deepl.com/docs', 'links' => array(array('NsinfoTradLinkSignup', 'https://www.deepl.com/pro-api'), array('NsinfoTradLinkKeys', 'https://www.deepl.com/your-account/keys')),
+			'html' => true,
+			'settings' => array(
+				array('name' => 'KEY', 'label' => 'NsinfoTradKey', 'type' => 'password', 'required' => 1, 'help' => 'NsinfoTradKeyDeepl'),
+				array('name' => 'PLAN', 'label' => 'NsinfoTradPlan', 'type' => 'select', 'required' => 1, 'default' => 'free', 'options' => array('free' => 'DeepL API Free (api-free.deepl.com)', 'pro' => 'DeepL API Pro (api.deepl.com)')),
+			),
+		),
+		'google' => array(
+			'label' => 'Google Cloud Translation (Basic v2)', 'picto' => 'fa-google', 'color' => '#4285F4', 'doc' => 'https://cloud.google.com/translate/docs/reference/rest/v2/translate', 'links' => array(array('NsinfoTradLinkEnable', 'https://console.cloud.google.com/apis/library/translate.googleapis.com'), array('NsinfoTradLinkKeys', 'https://console.cloud.google.com/apis/credentials')),
+			'html' => true,
+			'settings' => array(
+				array('name' => 'KEY', 'label' => 'NsinfoTradKey', 'type' => 'password', 'required' => 1, 'help' => 'NsinfoTradKeyGoogle'),
+			),
+		),
+		'azure' => array(
+			'label' => 'Microsoft Azure Translator', 'picto' => 'fa-microsoft', 'color' => '#0078D4', 'doc' => 'https://learn.microsoft.com/azure/ai-services/translator/text-translation/reference/v3/translate', 'links' => array(array('NsinfoTradLinkCreate', 'https://portal.azure.com/#create/Microsoft.CognitiveServicesTextTranslation'), array('NsinfoTradLinkPricing', 'https://azure.microsoft.com/pricing/details/cognitive-services/translator/')),
+			'html' => true,
+			'settings' => array(
+				array('name' => 'KEY', 'label' => 'NsinfoTradKey', 'type' => 'password', 'required' => 1, 'help' => 'NsinfoTradKeyAzure'),
+				array('name' => 'REGION', 'label' => 'NsinfoTradRegion', 'type' => 'text', 'required' => 0, 'help' => 'NsinfoTradRegionAzure'),
+				array('name' => 'URL', 'label' => 'NsinfoTradEndpoint', 'type' => 'text', 'required' => 0, 'default' => 'https://api.cognitive.microsofttranslator.com', 'help' => 'NsinfoTradEndpointAzure'),
+			),
+		),
+		'libretranslate' => array(
+			'label' => 'LibreTranslate', 'picto' => 'fa-globe', 'color' => '#1F6FEB', 'doc' => 'https://docs.libretranslate.com', 'links' => array(array('NsinfoTradLinkSignup', 'https://libretranslate.com'), array('NsinfoTradLinkSelfHost', 'https://github.com/LibreTranslate/LibreTranslate')),
+			'html' => true,
+			'settings' => array(
+				array('name' => 'URL', 'label' => 'NsinfoTradEndpoint', 'type' => 'text', 'required' => 1, 'default' => 'https://libretranslate.com', 'help' => 'NsinfoTradEndpointLibre'),
+				array('name' => 'KEY', 'label' => 'NsinfoTradKey', 'type' => 'password', 'required' => 0, 'help' => 'NsinfoTradKeyLibre'),
+			),
+		),
+		'mymemory' => array(
+			'label' => 'MyMemory', 'picto' => 'fa-brain', 'color' => '#E67E22', 'doc' => 'https://mymemory.translated.net/doc/spec.php', 'links' => array(array('NsinfoTradLinkLimits', 'https://mymemory.translated.net/doc/usagelimits.php')),
+			'html' => false,
+			'settings' => array(
+				array('name' => 'EMAIL', 'label' => 'NsinfoTradEmail', 'type' => 'text', 'required' => 0, 'help' => 'NsinfoTradEmailMymemory'),
+			),
+		),
+		'lingva' => array(
+			'label' => 'Lingva Translate', 'picto' => 'fa-comments', 'color' => '#2E7D32', 'doc' => 'https://github.com/thedaviddelta/lingva-translate', 'links' => array(array('NsinfoTradLinkInstances', 'https://github.com/thedaviddelta/lingva-translate#instances')),
+			'html' => false,
+			'settings' => array(
+				array('name' => 'URL', 'label' => 'NsinfoTradEndpoint', 'type' => 'text', 'required' => 1, 'default' => 'https://lingva.ml', 'help' => 'NsinfoTradEndpointLingva'),
+			),
+		),
+	);
+}
+
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradLinksHtml (nsinfo 24.0.11)
+/**
+ * Liens d'un fournisseur (créer le compte / obtenir la clé, documentation), toujours ouverts dans un nouvel onglet
+ *
+ * @param	array<string,mixed>	$provider	Définition du fournisseur (voir nsmultismtpfw_nsinfoTradProviders())
+ * @param	Translate			$langs		Objet de traduction
+ * @return	string				HTML
+ */
+function nsmultismtpfw_nsinfoTradLinksHtml($provider, $langs)
+{
+	if (!function_exists('nsmultismtpfw_nsinfoFaIcon')) {
+		dol_include_once('/nsmultismtp/framework/lib/nsmultismtpfw.lib.php');
+	}
+	$links = isset($provider['links']) ? $provider['links'] : array();
+	$links[] = array('NsinfoTradDoc', $provider['doc']);
+	$out = '<div class="margintoponly">';
+	foreach ($links as $link) {
+		$out .= '<div><a href="'.dol_escape_htmltag($link[1]).'" target="_blank" rel="noopener noreferrer">'.nsmultismtpfw_nsinfoFaIcon('arrow-up-right-from-square', '#3879B2', 'solid', 'pictofixedwidth').$langs->transnoentitiesnoconv($link[0]).'</a></div>';
+	}
+
+	return $out.'</div>';
+}
+
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradPosition (nsinfo 24.0.11)
+/**
+ * Position du picto de traduction défini dans les réglages : right (à côté du champ), top ou bottom (dans le champ, à droite)
+ *
+ * @return	string	'right', 'top' ou 'bottom'
+ */
+function nsmultismtpfw_nsinfoTradPosition()
+{
+	$pos = getDolGlobalString(nsmultismtpfw_nsinfoTradPrefix().'POSITION');
+
+	return in_array($pos, array('right', 'top', 'bottom')) ? $pos : 'right';
+}
+
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradFieldsConst (nsinfo 24.0.11)
+/**
+ * Nom de la constante des champs qui ont le picto : toujours propre au module (même lorsque les réglages de l'API sont communs à tous les modules)
+ *
+ * @param	string	$module		Code du module ('' = le module courant)
+ * @return	string
+ */
+function nsmultismtpfw_nsinfoTradFieldsConst($module = '')
+{
+	$module = $module !== '' ? preg_replace('/[^a-z0-9_]/', '', strtolower($module)) : nsmultismtpfw_nsinfoTradContext();
+
+	return $module !== '' ? 'NSINFO_TRAD_'.strtoupper($module).'_FIELDS' : 'NSINFO_TRAD_FIELDS';
+}
+
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradFields (nsinfo 24.0.11)
+/**
+ * Champs du module qui ont le picto de traduction : codes cochés dans les réglages (constante nsmultismtpfw_nsinfoTradFieldsConst(), séparés par des virgules).
+ * Le module liste ses champs traduisibles avec une fonction <module>TradFields() renvoyant code => libellé ; aucun n'est coché
+ * par défaut : le picto n'est affiché que sur les champs demandés.
+ *
+ * @return	string[]
+ */
+function nsmultismtpfw_nsinfoTradFields()
+{
+	return array_values(array_filter(array_map('trim', explode(',', getDolGlobalString(nsmultismtpfw_nsinfoTradFieldsConst())))));
+}
+
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradColor (nsinfo 24.0.11)
+/**
+ * Couleur du picto de traduction défini dans les réglages (vert par défaut)
+ *
+ * @return string Couleur #rrggbb
+ */
+function nsmultismtpfw_nsinfoTradColor()
+{
+	$color = getDolGlobalString(nsmultismtpfw_nsinfoTradPrefix().'COLOR');
+
+	return preg_match('/^#[0-9a-fA-F]{6}$/', $color) ? $color : '#2E7D32';
+}
+
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradSetting (nsinfo 24.0.11)
+/**
+ * Valeur d'un réglage d'un fournisseur (constante NSINFO_TRAD_<PROVIDER>_<NAME>), ou sa valeur par défaut
+ *
+ * @param	string	$provider	Code du fournisseur
+ * @param	string	$name		Nom du réglage
+ * @return	string
+ */
+function nsmultismtpfw_nsinfoTradSetting($provider, $name)
+{
+	$value = getDolGlobalString(nsmultismtpfw_nsinfoTradPrefix().strtoupper($provider).'_'.strtoupper($name));
+	if ($value === '') {
+		$providers = nsmultismtpfw_nsinfoTradProviders();
+		foreach ($providers[$provider]['settings'] as $s) {
+			if ($s['name'] == $name && isset($s['default'])) {
+				return (string) $s['default'];
+			}
+		}
+	}
+
+	return $value;
+}
+
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradActiveProvider (nsinfo 24.0.11)
+/**
+ * Fournisseur choisi dans les réglages, seulement si ses réglages obligatoires sont renseignés
+ *
+ * @return	string	Code du fournisseur, '' si aucun ou incomplet
+ */
+function nsmultismtpfw_nsinfoTradActiveProvider()
+{
+	$provider = getDolGlobalString(nsmultismtpfw_nsinfoTradPrefix().'PROVIDER');
+	$providers = nsmultismtpfw_nsinfoTradProviders();
+	if (!isset($providers[$provider])) {
+		return '';
+	}
+	foreach ($providers[$provider]['settings'] as $s) {
+		if (!empty($s['required']) && nsmultismtpfw_nsinfoTradSetting($provider, $s['name']) === '') {
+			return '';
+		}
+	}
+
+	return $provider;
+}
+
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradLanguages (nsinfo 24.0.11)
+/**
+ * Langues vers lesquelles le fournisseur des réglages peut traduire (liste demandée à son API, conservée un jour), utilisée par les modules pour proposer le
+ * choix d'une langue. Sans fournisseur (ou si son API ne répond pas) : les cinq langues du module.
+ *
+ * @param	string	$provider	Fournisseur ('' = celui des réglages)
+ * @param	bool	$refresh	Ignore la liste conservée
+ * @return	array<string,string>	Nom de la langue, par code du fournisseur ; les langues favorites d'abord, puis par nom
+ */
+function nsmultismtpfw_nsinfoTradLanguages($provider = '', $refresh = false)
+{
+	static $memo = array();
+
+	$base = array('en' => 'English', 'fr' => 'Français', 'de' => 'Deutsch', 'it' => 'Italiano', 'es' => 'Español');
+	$provider = $provider !== '' ? $provider : nsmultismtpfw_nsinfoTradActiveProvider();
+	$providers = nsmultismtpfw_nsinfoTradProviders();
+	if (!isset($providers[$provider])) {
+		return $base;
+	}
+	$sign = $provider.'|'.nsmultismtpfw_nsinfoTradSetting($provider, 'URL').'|'.nsmultismtpfw_nsinfoTradSetting($provider, 'PLAN').'|'.md5(nsmultismtpfw_nsinfoTradSetting($provider, 'KEY'));
+	if (isset($memo[$sign]) && !$refresh) {
+		return $memo[$sign];
+	}
+	$dir = DOL_DATA_ROOT.'/nsmultismtp/temp';
+	$file = $dir.'/trad_languages_'.md5($sign).'.json';
+	if (!$refresh && is_readable($file) && filemtime($file) > dol_now() - 86400) {
+		$kept = json_decode((string) file_get_contents($file), true);
+		if (is_array($kept) && count($kept)) {
+			return $memo[$sign] = $kept;
+		}
+	}
+
+	$list = array();
+	$error = '';
+	switch ($provider) {
+		case 'deepl':
+			$host = (nsmultismtpfw_nsinfoTradSetting('deepl', 'PLAN') == 'pro') ? 'https://api.deepl.com' : 'https://api-free.deepl.com';
+			$data = nsmultismtpfw_nsinfoTradDecode(nsmultismtpfw_nsinfoTradCall($host.'/v2/languages?type=target', 'GET', '', array('Authorization: DeepL-Auth-Key '.nsmultismtpfw_nsinfoTradSetting('deepl', 'KEY')), 0), $error);
+			foreach ($data as $row) {
+				if (!empty($row['language']) && !empty($row['name'])) {
+					$list[(string) $row['language']] = (string) $row['name'];
+				}
+			}
+			break;
+		case 'google':
+			$data = nsmultismtpfw_nsinfoTradDecode(nsmultismtpfw_nsinfoTradCall('https://translation.googleapis.com/language/translate/v2/languages?target=en&key='.urlencode(nsmultismtpfw_nsinfoTradSetting('google', 'KEY')), 'GET', '', array(), 0), $error);
+			foreach ((isset($data['data']['languages']) ? $data['data']['languages'] : array()) as $row) {
+				if (!empty($row['language'])) {
+					$list[(string) $row['language']] = (string) (isset($row['name']) ? $row['name'] : $row['language']);
+				}
+			}
+			break;
+		case 'azure':
+			$data = nsmultismtpfw_nsinfoTradDecode(nsmultismtpfw_nsinfoTradCall('https://api.cognitive.microsofttranslator.com/languages?api-version=3.0&scope=translation', 'GET', '', array('Accept-Language: en'), 0), $error);
+			foreach ((isset($data['translation']) ? $data['translation'] : array()) as $code => $row) {
+				$list[(string) $code] = (string) (isset($row['name']) ? $row['name'] : $code);
+			}
+			break;
+		case 'libretranslate':
+			$data = nsmultismtpfw_nsinfoTradDecode(nsmultismtpfw_nsinfoTradCall(rtrim(nsmultismtpfw_nsinfoTradSetting('libretranslate', 'URL'), '/').'/languages', 'GET', '', array(), 2), $error);
+			foreach ($data as $row) {
+				if (!empty($row['code'])) {
+					$list[(string) $row['code']] = (string) (isset($row['name']) ? $row['name'] : $row['code']);
+				}
+			}
+			break;
+		case 'lingva':
+			$data = nsmultismtpfw_nsinfoTradDecode(nsmultismtpfw_nsinfoTradCall(rtrim(nsmultismtpfw_nsinfoTradSetting('lingva', 'URL'), '/').'/api/v1/languages/target', 'GET', '', array(), 2), $error);
+			foreach ((isset($data['languages']) ? $data['languages'] : array()) as $row) {
+				if (!empty($row['code']) && $row['code'] != 'auto') {
+					$list[(string) $row['code']] = (string) (isset($row['name']) ? $row['name'] : $row['code']);
+				}
+			}
+			break;
+		default:
+			// MyMemory n'a pas de liste de langues : les langues usuelles
+			$list = $base + array('pt' => 'Português', 'nl' => 'Nederlands', 'pl' => 'Polski', 'ru' => 'Русский', 'ja' => '日本語', 'zh' => '中文', 'ar' => 'العربية', 'sv' => 'Svenska', 'da' => 'Dansk', 'fi' => 'Suomi', 'el' => 'Ελληνικά', 'tr' => 'Türkçe');
+	}
+	if (!count($list)) {
+		return $memo[$sign] = $base;	// API injoignable : les cinq langues, non conservées
+	}
+
+	// Langues favorites d'abord, puis par nom
+	$favourites = array_keys($base);
+	uksort($list, function ($a, $b) use ($list, $favourites) {
+		$pa = array_search(strtolower(preg_replace('/[-_].*$/', '', $a)), $favourites);
+		$pb = array_search(strtolower(preg_replace('/[-_].*$/', '', $b)), $favourites);
+		$pa = ($pa === false ? 99 : $pa);
+		$pb = ($pb === false ? 99 : $pb);
+		return $pa == $pb ? strcasecmp($list[$a], $list[$b]) : $pa - $pb;
+	});
+	if (dol_mkdir($dir) >= 0) {
+		@file_put_contents($file, json_encode($list));
+	}
+
+	return $memo[$sign] = $list;
+}
+
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradIsoCode (nsinfo 24.0.11)
+/**
+ * Code d'une langue pour l'API : un index (1..5) du module, ou un code du fournisseur (fr, pt-BR, EN-US...)
+ *
+ * @param	int|string	$value	Index ou code
+ * @return	string				Code, '' si non valide
+ */
+function nsmultismtpfw_nsinfoTradIsoCode($value)
+{
+	$index = array(1 => 'en', 2 => 'fr', 3 => 'de', 4 => 'it', 5 => 'es');
+	if (is_int($value) || (is_string($value) && ctype_digit($value))) {
+		return isset($index[(int) $value]) ? $index[(int) $value] : '';
+	}
+
+	return preg_match('/^[A-Za-z]{2,3}([-_][A-Za-z0-9]{2,8})?$/', (string) $value) ? str_replace('_', '-', (string) $value) : '';
+}
+
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradTranslate (nsinfo 24.0.11)
+/**
+ * Traduit un texte avec le fournisseur choisi dans les réglages
+ *
+ * @param	string	$text		Texte à traduire
+ * @param	int		$from		Index de la langue du texte (1..5)
+ * @param	int		$to			Index de la langue cible (1..5)
+ * @param	bool	$ishtml		Le texte est du HTML (balises conservées par les fournisseurs qui le gèrent, supprimées sinon)
+ * @param	string	$error		Message d'erreur (sortie)
+ * @param	string	$provider	Fournisseur à utiliser ('' = celui des réglages)
+ * @return	string|null			Texte traduit, null en cas d'erreur
+ */
+function nsmultismtpfw_nsinfoTradTranslate($text, $from, $to, $ishtml, &$error, $provider = '')
+{
+	$providers = nsmultismtpfw_nsinfoTradProviders();
+	$provider = $provider !== '' ? $provider : nsmultismtpfw_nsinfoTradActiveProvider();
+	if (!isset($providers[$provider])) {
+		$error = 'NsinfoTradNotConfigured';
+		return null;
+	}
+	// Langues : index (1..5) du module ou code de la langue du fournisseur (voir nsmultismtpfw_nsinfoTradLanguages())
+	$src = nsmultismtpfw_nsinfoTradIsoCode($from);
+	$dst = nsmultismtpfw_nsinfoTradIsoCode($to);
+	if ($src === '' || $dst === '' || strtolower($src) == strtolower($dst)) {
+		$error = 'NsinfoTradBadLanguages';
+		return null;
+	}
+	if (trim($text) === '') {
+		return '';
+	}
+	// Fournisseurs qui ne traduisent que le texte brut : le HTML est traduit texte par texte, le balisage est conservé
+	if ($ishtml && empty($providers[$provider]['html'])) {
+		$byNodes = nsmultismtpfw_nsinfoTradHtmlNodes($text, $src, $dst, $error, $provider);
+		if ($byNodes !== null) {
+			return $byNodes;
+		}
+		if ($error !== '') {
+			return null;
+		}
+	}
+	$json = array('Content-Type: application/json');
+
+	switch ($provider) {
+		case 'deepl':
+			$base = (nsmultismtpfw_nsinfoTradSetting('deepl', 'PLAN') == 'pro') ? 'https://api.deepl.com' : 'https://api-free.deepl.com';
+			// DeepL : source = langue seule (EN), cible = EN-GB / EN-US et PT-BR / PT-PT pour ces deux langues
+			$deepltarget = strtoupper($dst);
+			$deepltarget = ($deepltarget == 'EN' ? 'EN-US' : ($deepltarget == 'PT' ? 'PT-PT' : $deepltarget));
+			$body = array('text' => array($text), 'source_lang' => strtoupper(preg_replace('/-.*$/', '', $src)), 'target_lang' => $deepltarget);
+			if ($ishtml) {
+				$body['tag_handling'] = 'html';
+			}
+			$res = nsmultismtpfw_nsinfoTradCall($base.'/v2/translate', 'POST', json_encode($body), array_merge($json, array('Authorization: DeepL-Auth-Key '.nsmultismtpfw_nsinfoTradSetting('deepl', 'KEY'))), 0);
+			$data = nsmultismtpfw_nsinfoTradDecode($res, $error);
+			return isset($data['translations'][0]['text']) ? $data['translations'][0]['text'] : nsmultismtpfw_nsinfoTradFail($res, $data, $error);
+		case 'google':
+			$body = array('q' => $text, 'source' => $src, 'target' => $dst, 'format' => ($ishtml ? 'html' : 'text'));
+			$res = nsmultismtpfw_nsinfoTradCall('https://translation.googleapis.com/language/translate/v2?key='.urlencode(nsmultismtpfw_nsinfoTradSetting('google', 'KEY')), 'POST', json_encode($body), $json, 0);
+			$data = nsmultismtpfw_nsinfoTradDecode($res, $error);
+			return isset($data['data']['translations'][0]['translatedText']) ? ($ishtml ? $data['data']['translations'][0]['translatedText'] : html_entity_decode($data['data']['translations'][0]['translatedText'], ENT_QUOTES | ENT_HTML5, 'UTF-8')) : nsmultismtpfw_nsinfoTradFail($res, $data, $error);
+		case 'azure':
+			$headers = array_merge($json, array('Ocp-Apim-Subscription-Key: '.nsmultismtpfw_nsinfoTradSetting('azure', 'KEY')));
+			if (nsmultismtpfw_nsinfoTradSetting('azure', 'REGION') !== '') {
+				$headers[] = 'Ocp-Apim-Subscription-Region: '.nsmultismtpfw_nsinfoTradSetting('azure', 'REGION');
+			}
+			$url = rtrim(nsmultismtpfw_nsinfoTradSetting('azure', 'URL'), '/').'/translate?api-version=3.0&from='.$src.'&to='.$dst.'&textType='.($ishtml ? 'html' : 'plain');
+			$res = nsmultismtpfw_nsinfoTradCall($url, 'POST', json_encode(array(array('Text' => $text))), $headers, 2);
+			$data = nsmultismtpfw_nsinfoTradDecode($res, $error);
+			return isset($data[0]['translations'][0]['text']) ? $data[0]['translations'][0]['text'] : nsmultismtpfw_nsinfoTradFail($res, $data, $error);
+		case 'libretranslate':
+			$body = array('q' => $text, 'source' => $src, 'target' => $dst, 'format' => ($ishtml ? 'html' : 'text'));
+			if (nsmultismtpfw_nsinfoTradSetting('libretranslate', 'KEY') !== '') {
+				$body['api_key'] = nsmultismtpfw_nsinfoTradSetting('libretranslate', 'KEY');
+			}
+			$res = nsmultismtpfw_nsinfoTradCall(rtrim(nsmultismtpfw_nsinfoTradSetting('libretranslate', 'URL'), '/').'/translate', 'POST', json_encode($body), $json, 2);
+			$data = nsmultismtpfw_nsinfoTradDecode($res, $error);
+			return isset($data['translatedText']) ? $data['translatedText'] : nsmultismtpfw_nsinfoTradFail($res, $data, $error);
+		case 'mymemory':
+		case 'lingva':
+			// Texte brut seulement, découpé en morceaux (MyMemory : 500 octets par requête ; Lingva : le texte est dans l'URL)
+			$plain = $ishtml ? trim(html_entity_decode(strip_tags(preg_replace('/<\/(p|li|div|h[1-6])>|<br\s*\/?>/i', "\n", $text)), ENT_QUOTES | ENT_HTML5, 'UTF-8')) : $text;
+			$out = array();
+			foreach (nsmultismtpfw_nsinfoTradChunks($plain, $provider == 'mymemory' ? 450 : 1200) as $chunk) {
+				if ($chunk === '') {
+					$out[] = '';
+					continue;
+				}
+				if ($provider == 'mymemory') {
+					$url = 'https://api.mymemory.translated.net/get?q='.rawurlencode($chunk).'&langpair='.$src.'|'.$dst;
+					if (nsmultismtpfw_nsinfoTradSetting('mymemory', 'EMAIL') !== '') {
+						$url .= '&de='.rawurlencode(nsmultismtpfw_nsinfoTradSetting('mymemory', 'EMAIL'));
+					}
+					$res = nsmultismtpfw_nsinfoTradCall($url, 'GET', '', array(), 0);
+					$data = nsmultismtpfw_nsinfoTradDecode($res, $error);
+					if (!isset($data['responseData']['translatedText']) || (isset($data['responseStatus']) && (int) $data['responseStatus'] != 200)) {
+						$msg = isset($data['responseDetails']) ? (string) $data['responseDetails'] : '';
+						return nsmultismtpfw_nsinfoTradFail($res, array('message' => $msg), $error);
+					}
+					$out[] = html_entity_decode($data['responseData']['translatedText'], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+				} else {
+					$res = nsmultismtpfw_nsinfoTradCall(rtrim(nsmultismtpfw_nsinfoTradSetting('lingva', 'URL'), '/').'/api/v1/'.$src.'/'.$dst.'/'.rawurlencode($chunk), 'GET', '', array(), 2);
+					$data = nsmultismtpfw_nsinfoTradDecode($res, $error);
+					if (!isset($data['translation'])) {
+						return nsmultismtpfw_nsinfoTradFail($res, $data, $error);
+					}
+					$out[] = $data['translation'];
+				}
+			}
+			$result = implode("\n", $out);
+			// Un texte HTML revient en texte brut, un paragraphe par ligne
+			return $ishtml ? '<p>'.implode('</p><p>', array_filter(array_map('trim', explode("\n", $result)), 'strlen')).'</p>' : $result;
+	}
+
+	$error = 'NsinfoTradNotConfigured';
+	return null;
+}
+
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradHtmlNodes (nsinfo 24.0.11)
+/**
+ * Texte HTML traduit par un fournisseur qui ne traduit que le texte brut (MyMemory, Lingva) : le balisage est conservé, seuls les textes
+ * entre les balises sont traduits, un par un, puis remis en place (gras, listes, liens, couleurs... sont conservés).
+ *
+ * @param	string	$html		Texte HTML
+ * @param	string	$from		Code de la langue du texte
+ * @param	string	$to			Code de la langue cible
+ * @param	string	$error		Message d'erreur (sortie)
+ * @param	string	$provider	Fournisseur
+ * @return	string|null			HTML traduit, null en cas d'erreur
+ */
+function nsmultismtpfw_nsinfoTradHtmlNodes($html, $from, $to, &$error, $provider)
+{
+	if (!class_exists('DOMDocument')) {
+		return null;
+	}
+	$doc = new DOMDocument();
+	$previous = libxml_use_internal_errors(true);
+	$doc->loadHTML('<?xml encoding="UTF-8"><div id="nsinfo-root">'.$html.'</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+	libxml_clear_errors();
+	libxml_use_internal_errors($previous);
+	$root = $doc->getElementById('nsinfo-root');
+	if (!$root) {
+		return null;
+	}
+	$xpath = new DOMXPath($doc);
+	$known = array();
+	foreach (iterator_to_array($xpath->query('.//text()[not(ancestor::script) and not(ancestor::style)]', $root)) as $node) {
+		$value = $node->nodeValue;
+		if (trim($value) === '') {
+			continue;
+		}
+		preg_match('/^(\s*)(.*?)(\s*)$/su', $value, $m);
+		$core = $m[2];
+		// Un texte sans lettre (chiffres, signes) est conservé tel quel
+		if (!preg_match('/\p{L}/u', $core)) {
+			continue;
+		}
+		if (!isset($known[$core])) {
+			$translated = nsmultismtpfw_nsinfoTradTranslate($core, $from, $to, false, $error, $provider);
+			if ($translated === null) {
+				return null;
+			}
+			$known[$core] = trim($translated) !== '' ? trim($translated) : $core;
+		}
+		$node->nodeValue = $m[1].$known[$core].$m[3];
+	}
+	$out = '';
+	foreach ($root->childNodes as $child) {
+		$out .= $doc->saveHTML($child);
+	}
+
+	return $out;
+}
+
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradCall (nsinfo 24.0.11)
+/**
+ * Appel d'une API
+ *
+ * @param	string		$url		URL
+ * @param	string		$method		GET ou POST
+ * @param	string		$body		Corps (JSON) pour POST
+ * @param	string[]	$headers	En-têtes
+ * @param	int			$localurl	0 = URL externe seulement, 2 = aussi URL locale (instance sur le réseau)
+ * @return	array<string,mixed>
+ */
+function nsmultismtpfw_nsinfoTradCall($url, $method, $body, $headers, $localurl)
+{
+	return getURLContent($url, ($method == 'POST' ? 'POSTALREADYFORMATED' : 'GET'), ($method == 'POST' ? $body : ''), 1, $headers, array('http', 'https'), $localurl, -1, 10, 30);
+}
+
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradDecode (nsinfo 24.0.11)
+/**
+ * Décode la réponse JSON d'une API
+ *
+ * @param	array<string,mixed>	$res	Résultat de getURLContent()
+ * @param	string				$error	Message d'erreur (sortie)
+ * @return	array<mixed>
+ */
+function nsmultismtpfw_nsinfoTradDecode($res, &$error)
+{
+	$data = json_decode(isset($res['content']) ? (string) $res['content'] : '', true);
+	if (!empty($res['curl_error_msg'])) {
+		$error = (string) $res['curl_error_msg'];
+	}
+
+	return is_array($data) ? $data : array();
+}
+
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradFail (nsinfo 24.0.11)
+/**
+ * Erreur d'une API : message du fournisseur ou code HTTP
+ *
+ * @param	array<string,mixed>	$res	Résultat de getURLContent()
+ * @param	array<mixed>		$data	Réponse décodée
+ * @param	string				$error	Message d'erreur (sortie)
+ * @return	null
+ */
+function nsmultismtpfw_nsinfoTradFail($res, $data, &$error)
+{
+	$msg = '';
+	foreach (array('message', 'error') as $k) {
+		if (isset($data[$k]) && is_scalar($data[$k])) {
+			$msg = (string) $data[$k];
+			break;
+		}
+		if (isset($data[$k]['message'])) {
+			$msg = (string) $data[$k]['message'];
+			break;
+		}
+	}
+	$error = trim('HTTP '.(isset($res['http_code']) ? (int) $res['http_code'] : 0).' '.$msg.' '.(isset($res['curl_error_msg']) ? $res['curl_error_msg'] : ''));
+
+	return null;
+}
+
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradChunks (nsinfo 24.0.11)
+/**
+ * Découpe un texte en morceaux d'au plus $max octets, sur les lignes puis sur les phrases (les lignes vides sont conservées)
+ *
+ * @param	string	$text	Texte
+ * @param	int		$max	Taille maximale en octets d'un morceau
+ * @return	string[]
+ */
+function nsmultismtpfw_nsinfoTradChunks($text, $max)
+{
+	$chunks = array();
+	foreach (preg_split('/\r\n|\r|\n/', $text) as $line) {
+		if (strlen($line) <= $max) {
+			$chunks[] = $line;
+			continue;
+		}
+		$current = '';
+		foreach (preg_split('/(?<=[.!?;:])\s+/u', $line) as $sentence) {
+			if ($current !== '' && strlen($current) + strlen($sentence) + 1 > $max) {
+				$chunks[] = $current;
+				$current = '';
+			}
+			while (strlen($sentence) > $max) {
+				$chunks[] = mb_strcut($sentence, 0, $max, 'UTF-8');
+				$sentence = substr($sentence, strlen(mb_strcut($sentence, 0, $max, 'UTF-8')));
+			}
+			$current = ($current === '' ? $sentence : $current.' '.$sentence);
+		}
+		if ($current !== '') {
+			$chunks[] = $current;
+		}
+	}
+
+	return $chunks;
+}
+
+// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoMenuMinimize (nsinfo 24.0.11)
+/**
+ * Entrée de menu de gauche « Réduire le menu » (même technique que le module Saturne) : un clic réduit le menu
+ * de gauche à ses icônes ou le rétablit ; le choix est mémorisé dans le navigateur (js/modules/menu.js).
+ * À ajouter aux menus de gauche d'un module, dans le constructeur du descripteur :
+ *     dol_include_once('/nsmultismtp/framework/lib/nsmultismtpfw.lib.php');
+ *     if (function_exists('nsmultismtpfw_nsinfoMenuMinimize')) $this->menu[$r++] = nsmultismtpfw_nsinfoMenuMinimize('monmodule', 0, 'isModEnabled("monmodule")');
+ * Position 0 (conseillé) : nsinfo la calcule (nsmultismtpfw_nsinfoMenuMinimizePosition()), toujours après les autres entrées du
+ * module et sans collision avec l'entrée « Réduire le menu » d'un autre module (Dolibarr refuse deux entrées de même
+ * position et de même url : « Menu entry (all,2012,) already exists »).
+ *
+ * @param	string	$mainmenu	Code du menu principal du module (ex : 'gmao')
+ * @param	int		$position	Position de l'entrée, 0 = calculée par nsinfo (conseillé)
+ * @param	string	$enabled	Condition d'affichage (dol_eval)
+ * @return	array<string,mixed>	Entrée de menu pour $this->menu
+ */
+function nsmultismtpfw_nsinfoMenuMinimize($mainmenu, $position = 0, $enabled = '1')
+{
+	global $langs;
+
+	if ((int) $position <= 0) {
+		$position = nsmultismtpfw_nsinfoMenuMinimizePosition($mainmenu);
+	}
+
+	if (is_object($langs)) {
+		$langs->load('nsmultismtpfw@nsmultismtp');
+		$titleminimize = $langs->transnoentities('NSINFO_MinimizeMenu');
+		$titlemaximize = $langs->transnoentities('NSINFO_MaximizeMenu');
+	} else {
+		$titleminimize = 'NSINFO_MinimizeMenu';
+		$titlemaximize = 'NSINFO_MaximizeMenu';
+	}
+
+	return array(
+		'fk_menu' => 'fk_mainmenu=' . $mainmenu,
+		'type' => 'left',
+		'titre' => 'NSINFO_MinimizeMenu',
+		'prefix' => '<span class="fas fa-chevron-circle-left pictofixedwidth valignmiddle marginrightonlyshort nsinfo-toggle-menu" title="' . dol_escape_htmltag($titleminimize) . '" data-title-minimize="' . dol_escape_htmltag($titleminimize) . '" data-title-maximize="' . dol_escape_htmltag($titlemaximize) . '"></span>',
+		'mainmenu' => $mainmenu,
+		'leftmenu' => $mainmenu . '_nsinfominimizemenu',
+		'url' => '',
+		'langs' => 'nsmultismtpfw@nsmultismtp',
+		'position' => (int) $position,
+		'enabled' => $enabled,
+		'perms' => '1',
+		'target' => '',
+		'user' => 2,
+	);
+}
+
+// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoMenuMinimizePosition (nsinfo 24.0.11)
+/**
+ * Position de l'entrée « Réduire le menu » d'un module : après les entrées du module (9000 et plus), stable d'une
+ * activation à l'autre (calculée à partir du code du menu) et libre : une position déjà prise par une entrée sans url
+ * d'un autre module (« Réduire le menu » de Saturne ou d'un autre module NS INFO) est sautée.
+ *
+ * @param	string	$mainmenu	Code du menu principal du module
+ * @return	int					Position
+ */
+function nsmultismtpfw_nsinfoMenuMinimizePosition($mainmenu)
+{
+	global $db, $conf;
+
+	$position = 9000 + (abs(crc32((string) $mainmenu)) % 900);
+	if (!is_object($db)) {
+		return $position;
+	}
+
+	// Positions déjà utilisées par une entrée sans URL d'un autre module (l'entrée propre au module est remplacée à l'activation)
+	$used = array();
+	$sql = "SELECT m.position FROM ".$db->prefix()."menu as m";
+	$sql .= " WHERE (m.url = '' OR m.url IS NULL)";
+	$sql .= " AND COALESCE(m.leftmenu, '') <> '".$db->escape($mainmenu.'_nsinfominimizemenu')."'";
+	$sql .= " AND m.entity = ".((int) $conf->entity);
+	$resql = $db->query($sql);
+	if ($resql) {
+		while ($obj = $db->fetch_object($resql)) {
+			$used[(int) $obj->position] = 1;
+		}
+		$db->free($resql);
+	}
+	while (isset($used[$position])) {
+		$position++;
+	}
+
+	return $position;
+}
+
+// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoDropZone (nsinfo 24.0.11)
+/**
+ * Zone de dépôt de fichiers (glisser-déposer ou clic), script js/modules/dropZone.js : les fichiers déposés ou choisis
+ * sont envoyés aussitôt par un formulaire POST (multipart) vers $url, avec le jeton de sécurité, l'action $action et
+ * les champs cachés $hiddens. Côté page, les fichiers arrivent dans $_FILES[$htmlname] (plusieurs fichiers), par
+ * exemple pour dol_add_file_process($upload_dir, 0, 1, $htmlname).
+ *     print nsmultismtpfw_nsinfoDropZone('monfichier', $_SERVER['PHP_SELF'], 'addmonfichier', array('id' => $object->id));
+ *
+ * @param	string					$htmlname	Nom du champ fichier (lettres, chiffres, souligné)
+ * @param	string					$url		Adresse du formulaire
+ * @param	string					$action		Valeur du champ caché « action »
+ * @param	array<string,string>	$hiddens	Autres champs cachés (nom => valeur)
+ * @param	string					$label		Texte de la zone (par défaut : « Déposez vos fichiers ici ou cliquez pour les choisir »)
+ * @param	string					$accept		Types de fichiers proposés par le sélecteur (attribut accept, ex : '.pdf,image/*')
+ * @param	int						$disabled	1 = zone affichée inactive (pas de droit d'ajout)
+ * @return	string								HTML de la zone (et chargement du script, une seule fois par page)
+ */
+function nsmultismtpfw_nsinfoDropZone($htmlname, $url, $action, $hiddens = array(), $label = '', $accept = '', $disabled = 0)
+{
+	global $langs;
+	static $scriptloaded = 0;
+
+	$langs->load('nsmultismtpfw@nsmultismtp');
+	$htmlname = preg_replace('/[^a-zA-Z0-9_]/', '', $htmlname);
+	if ($label === '') {
+		$label = $langs->trans('NSINFO_DropZoneLabel');
+	}
+
+	$out = '';
+	if (!$scriptloaded) {
+		$version = @file_get_contents(dol_buildpath('/nsmultismtp/framework/VERSION', 0));
+		$out .= '<script src="' . dol_buildpath('/nsmultismtp/framework/js/modules/dropZone.js', 1) . '?v=' . urlencode(trim((string) $version)) . '"></script>' . "\n";
+		$scriptloaded = 1;
+	}
+
+	$out .= '<form class="nsinfo-dropzone-form" method="POST" enctype="multipart/form-data" action="' . dol_escape_htmltag($url) . '">';
+	$out .= '<input type="hidden" name="token" value="' . newToken() . '">';
+	$out .= '<input type="hidden" name="action" value="' . dol_escape_htmltag($action) . '">';
+	foreach ($hiddens as $key => $value) {
+		$out .= '<input type="hidden" name="' . dol_escape_htmltag($key) . '" value="' . dol_escape_htmltag($value) . '">';
+	}
+	$out .= '<input type="file" class="nsinfo-dropzone-input hideobject" name="' . $htmlname . '[]" multiple' . ($accept ? ' accept="' . dol_escape_htmltag($accept) . '"' : '') . ($disabled ? ' disabled' : '') . '>';
+	$out .= '<div class="nsinfo-dropzone' . ($disabled ? ' nsinfo-dropzone-disabled' : '') . '" role="button" tabindex="0" data-sending="' . dol_escape_htmltag($langs->trans('NSINFO_DropZoneSending')) . '">';
+	$out .= '<span class="fas fa-cloud-upload-alt nsinfo-dropzone-icon"></span>';
+	$out .= '<span class="nsinfo-dropzone-label">' . dol_escape_htmltag($label) . '</span>';
+	$out .= '</div>';
+	$out .= '</form>';
+
+	return $out;
+}
+
+// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoDolibarrFontAwesomeVersion (nsinfo 24.0.11)
+/**
+ * Version (premier nombre) de Font Awesome fournie avec Dolibarr (dossier htdocs/theme/common/fontawesome-<N>)
+ *
+ * @return int	5 pour Dolibarr 20 à 23 ; 0 si non trouvé
+ */
+function nsmultismtpfw_nsinfoDolibarrFontAwesomeVersion()
+{
+	static $found = null;	// appelée pour chaque picto (nsinfoFaIcon) : le dossier du thème n'est lu qu'une fois par page
+	if ($found !== null) {
+		return $found;
+	}
+	$found = 0;
+	foreach (glob(DOL_DOCUMENT_ROOT.'/theme/common/fontawesome-*', GLOB_ONLYDIR) ?: array() as $dir) {
+		if (preg_match('/fontawesome-(\d+)$/', $dir, $m)) {
+			$found = max($found, (int) $m[1]);
+		}
+	}
+
+	return $found;
+}
+
+// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoFontAwesomeLoaded (nsinfo 24.0.11)
+/**
+ * Indique si le Font Awesome Free 7 du framework NSINFO (classes nsfa-*, dossier nsinfo/fontawesome) est chargé :
+ * seulement lorsque le Font Awesome de Dolibarr est plus ancien que la version 7 (5 pour Dolibarr 20 à 23), afin que Dolibarr garde ses propres
+ * icônes. Les deux versions ne se gênent pas : les classes et noms de police de la copie NSINFO sont préfixés.
+ *
+ * @return bool
+ */
+function nsmultismtpfw_nsinfoFontAwesomeLoaded()
+{
+	return nsmultismtpfw_nsinfoDolibarrFontAwesomeVersion() < 7;
+}
+
+// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoCanSetup (nsinfo 24.0.11)
+/**
+ * Accès aux réglages d'un module : administrateur de Dolibarr, ou droit « Réglages du module » du module
+ * (droit setup / write déclaré par le module, qui ouvre ses pages de réglages sans être administrateur)
+ *
+ * @param	string	$module	Nom du module en minuscules (ex : digilocplus)
+ * @return	bool
+ */
+function nsmultismtpfw_nsinfoCanSetup($module)
+{
+	global $user;
+
+	if (!is_object($user)) {
+		return false;
+	}
+	if (!empty($user->admin)) {
+		return true;
+	}
+	$module = preg_replace('/[^a-z0-9_]/', '', strtolower((string) $module));
+
+	return $module !== '' && isModEnabled($module) && $user->hasRight($module, 'setup', 'write');
+}
+
+// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoFaIcon (nsinfo 24.0.11)
+/**
+ * Icône de Font Awesome Free 7 : les classes nsfa-* lorsque la copie du framework NSINFO est chargée, sinon les classes fa-* de Dolibarr
+ * (Dolibarr 7 ou plus)
+ *
+ * @param	string	$name		Nom de l'icône sans préfixe (ex : table-list)
+ * @param	string	$color		Couleur (ex : #16a085), facultative
+ * @param	string	$style		Style : solid, regular ou brands
+ * @param	string	$moreclass	Classes supplémentaires (ex : paddingright pictofixedwidth)
+ * @return	string				HTML
+ */
+function nsmultismtpfw_nsinfoFaIcon($name, $color = '', $style = 'solid', $moreclass = '')
+{
+	$name = preg_replace('/[^a-z0-9-]/', '', strtolower($name));
+	$style = in_array($style, array('regular', 'brands'), true) ? $style : 'solid';
+	if (nsmultismtpfw_nsinfoFontAwesomeLoaded()) {
+		$class = 'nsfa nsfa-'.$style.' nsfa-'.$name;
+	} else {
+		$class = 'fa-'.$style.' fa-'.$name;
+	}
+	$class .= ($moreclass ? ' '.dol_escape_htmltag($moreclass) : '');
+
+	return '<i class="'.$class.'"'.($color ? ' style="color: '.dol_escape_htmltag($color).';"' : '').'></i>';
+}
+
+// Provenance : nsinfo/lib/phpversif.lib.php, fonction isModEnabled (nsinfo 24.0.11) : rattrapage, défini seulement si Dolibarr ne l'a pas
+/**
+ * Le module Dolibarr est-il activé ?
+ *
+ * @param string $module nom du module à vérifier
+ * @return int
+ */
+if (!function_exists('isModEnabled')) {
+	function isModEnabled($module)
+	{
+		global $conf;
+		return !empty($conf->$module->enabled);
+	}
+}
+
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoVerticalTabsStart (nsinfo 24.0.11)
 /**
  * Ouvre une mise en page à onglets verticaux : liste des onglets à gauche, contenu à droite
  * (même tableau d'onglets que dol_get_fiche_head : url, libellé HTML, clé) ; à fermer avec nsmultismtpfw_nsinfoVerticalTabsEnd()
@@ -172,6 +987,7 @@ function nsmultismtpfw_nsinfoVerticalTabsStart($head, $active)
     print '</nav><div class="nsinfo-vtabs-content">';
 }
 
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoSectionResetFlag (nsinfo 24.0.11)
 /**
  * Picto ↺ cliquable d'un sous-onglet vertical dont des réglages ne sont pas à leur valeur par défaut : un clic remet par
  * défaut les réglages de ce sous-onglet (action nsinforesetsection, traitée par nsmultismtpfw_nsinfoAction()). Chaîne vide si tout est par défaut.
@@ -197,6 +1013,7 @@ function nsmultismtpfw_nsinfoSectionResetFlag($changed, $section)
     return ' ' . str_replace('<i ', '<i data-url="' . dol_escape_htmltag($url) . '" title="' . dol_escape_htmltag($langs->trans('NsinfoDefaultsDiffer', count($changed))) . '" ', nsmultismtpfw_nsinfoFaIcon('rotate-left', '#553885', 'solid', 'nsinfo-reset cursorpointer'));
 }
 
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoVerticalTabsEnd (nsinfo 24.0.11)
 /**
  * Ferme la mise en page à onglets verticaux ouverte par nsmultismtpfw_nsinfoVerticalTabsStart()
  *
@@ -207,6 +1024,7 @@ function nsmultismtpfw_nsinfoVerticalTabsEnd()
     print '</div></div>';
 }
 
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoIsDefault (nsinfo 24.0.11)
 /**
  * Un réglage a-t-il sa valeur par défaut ? (vrai aussi si le réglage ne déclare pas de 'default')
  *
@@ -233,6 +1051,7 @@ function nsmultismtpfw_nsinfoIsDefault($key, $desc)
 	return ($current === $default || ($current === '' && $default === '0'));
 }
 
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoDefaultsBySection (nsinfo 24.0.11)
 /**
  * Réglages qui ne sont pas à leur valeur par défaut, rangés par section (une section commence à chaque paramètre de type 'titletab')
  *
@@ -260,6 +1079,7 @@ function nsmultismtpfw_nsinfoDefaultsBySection($arrayofparameters)
 	return $result;
 }
 
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoDefaultsNotice (nsinfo 24.0.11)
 /**
  * Signal « réglages différents du défaut » d'une page d'administration : nombre de réglages modifiés et picto ↺ pour tout remettre par défaut
  * (action nsinforesetall, traitée par nsmultismtpfw_nsinfoAction()). Chaînes vides si tout est par défaut.
@@ -291,6 +1111,7 @@ function nsmultismtpfw_nsinfoDefaultsNotice($arrayofparameters, $keys = null)
 		. '<a class="reposition" href="' . $_SERVER['PHP_SELF'] . '?' . http_build_query($query) . '">' . dol_escape_htmltag($langs->trans('NsinfoResetAllDefaults')) . '</a></div>';
 }
 
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoDefaultPicto (nsinfo 24.0.11)
 /**
  * Picto « remettre par défaut » d'un réglage : affiché seulement si la valeur en cours diffère de la valeur par défaut déclarée par le module
  * (clé 'default' du paramètre). Un interrupteur éteint n'a pas de constante : il compte pour 0.
@@ -313,6 +1134,7 @@ function nsmultismtpfw_nsinfoDefaultPicto($key, $desc)
 	return ' <a class="reposition nsinfo-default" href="' . $_SERVER['PHP_SELF'] . '?' . http_build_query($query) . '" title="' . dol_escape_htmltag($langs->trans('NsinfoResetDefault')) . '">' . nsmultismtpfw_nsinfoFaIcon('rotate-left', '#553885') . '</a>';
 }
 
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoSetup (nsinfo 24.0.11)
 /**
  * @param $arrayofparameters
  * @return void
@@ -1350,6 +2172,7 @@ jQuery(function($) {
 
 }
 
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoAction (nsinfo 24.0.11)
 function nsmultismtpfw_nsinfoAction($action, $var, $value, $vartxt, $varround, $valuetxt, $defaultvalue = '', $varcolor = '', $varlist = '', $vartxtadv = '', $varselectfa = '', $arrayofparameters = array())
 {
 
@@ -1536,39 +2359,7 @@ function nsmultismtpfw_nsinfoAction($action, $var, $value, $vartxt, $varround, $
     else return 0;
 }
 
-/**
- * @param $key
- * @return string
- */
-function nsmultismtpfw_getColorRgb2hex($key)
-{
-    global $conf;
-    $value = getDolGlobalString($key);
-    $rgbarr = explode(',', $value, 3);
-    return sprintf("#%02x%02x%02x", $rgbarr[0], $rgbarr[1], $rgbarr[2]);
-}
-
-/**
- * @param $table
- * @param $id
- * @return string
- */
-function nsmultismtpfw_getDictionaryCode($table, $id)
-{
-    global $db;
-    $res = '';
-    $sql = "SELECT code FROM " . MAIN_DB_PREFIX . $table . " WHERE rowid = " . $id;
-    $resql = $db->query($sql);
-    if ($resql) {
-        $obj = $db->fetch_object($resql);
-        $res = $obj->code;
-    }
-    $db->free($resql);
-    return $res;
-
-}
-
-
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfo_check_access (nsinfo 24.0.11)
 /**
  * Vérifie l’accès de l’utilisateur à la page courante
  *
@@ -1594,7 +2385,7 @@ function nsmultismtpfw_nsinfo_check_access($permission, object $object = null, b
             accessforbidden();
         }
     }
-    dol_include_once('/nsmultismtp/framework/lib/phpversif.lib.php');
+    dol_include_once('/nsmultismtp/framework/lib/nsmultismtpfw.lib.php');
     if (isModEnabled('multicompany')) {
         if ($object->id > 0) {
             if ($object->entity != $conf->entity) {
@@ -1607,6 +2398,7 @@ function nsmultismtpfw_nsinfo_check_access($permission, object $object = null, b
     }
 }
 
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_getVersionModule (nsinfo 24.0.11)
 function nsmultismtpfw_getVersionModule($namemodule)
 {
     global $db;
@@ -1630,28 +2422,3 @@ function nsmultismtpfw_getVersionModule($namemodule)
 
 
 }
-
-//function getArrayVAT()
-//{
-//	global $db, $mysoc;
-//
-//	$res = array();
-//	$sql = "SELECT t.rowid, t.code, t.taux, t.recuperableonly, t.localtax1, t.localtax2, t.localtax1_type, t.localtax2_type";
-//	$sql .= " FROM " . MAIN_DB_PREFIX . "c_tva as t, " . MAIN_DB_PREFIX . "c_country as c";
-//	$sql .= " WHERE t.fk_pays = c.rowid AND c.code = '" . $db->escape($mysoc->country_code) . "'";
-//	$sql .= " AND t.active = 1";
-//	$resql = $db->query($sql);
-//	if ($resql) {
-//		$num = $db->num_rows($resql);
-//		$i = 0;
-//		while ($i < $num && $num) {
-//			$obj = $db->fetch_object($resql);
-//			$res[][] .= array($obj->rowid, $obj->taux);
-//			$i++;
-//		}
-//	}
-//	$db->free($resql);
-//	return $res;
-//}
-
-
