@@ -1,5 +1,9 @@
 # CHANGELOG NSMULTISMTP FOR [DOLIBARR ERP CRM](https://www.dolibarr.org)
 
+## 23.0.2 - 07/12/2026
+- Correction : les images intégrées au corps du mail (signature avec images, logo) partaient aussi en pièces jointes et pouvaient ne plus s'afficher dans le message (Outlook) ; seules les vraies pièces jointes sont reprises
+- Framework NSINFO intégré mis à jour (24.0.12)
+
 ## 23.0.1 - 07/12/2026
 - Création de profils SMTP en masse (menu « Création en masse » et bouton de la liste des profils) : choix d'abord des réglages communs (fournisseur, serveur, port, sécurité, authentification), puis des utilisateurs à cocher, filtrables par groupe ; l'adresse d'expédition et le nom de l'expéditeur reprennent l'e-mail et le nom de chaque utilisateur et restent modifiables, identifiant et mot de passe facultatifs par utilisateur ; les utilisateurs qui ont déjà un profil actif sont ignorés
 - Correction : le jeton OAuth2 généré dans Dolibarr (Microsoft, Google) n'était pas trouvé (test de connexion et fiche du profil en « Aucun jeton »)

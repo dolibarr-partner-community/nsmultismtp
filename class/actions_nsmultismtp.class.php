@@ -174,6 +174,21 @@ class ActionsNsmultismtp extends CommonHookActions
 			$moreinheader = (string) $object->smtps->getMoreInHeader();
 		}
 
+		// Pièces jointes d'origine seulement : les images intégrées (src="data:image…" converties par Dolibarr en
+		// fichiers « cid ») sont recréées à partir du message ; reprises ici, elles partiraient aussi en pièces jointes
+		$filelist = $mimelist = $mimenamelist = array();
+		$cidlist = (isset($object->cid_list) && is_array($object->cid_list)) ? $object->cid_list : array();
+		if (is_array($object->filename_list)) {
+			foreach ($object->filename_list as $i => $file) {
+				if (!empty($cidlist[$i])) {
+					continue;
+				}
+				$filelist[] = $file;
+				$mimelist[] = (is_array($object->mimetype_list) && isset($object->mimetype_list[$i])) ? $object->mimetype_list[$i] : '';
+				$mimenamelist[] = (is_array($object->mimefilename_list) && isset($object->mimefilename_list[$i])) ? $object->mimefilename_list[$i] : '';
+			}
+		}
+
 		self::$inside = true;
 		try {
 			$newmail = new CMailFile(
@@ -181,9 +196,9 @@ class ActionsNsmultismtp extends CommonHookActions
 				$object->addr_to,
 				$from,
 				$object->msg,
-				is_array($object->filename_list) ? $object->filename_list : array(),
-				is_array($object->mimetype_list) ? $object->mimetype_list : array(),
-				is_array($object->mimefilename_list) ? $object->mimefilename_list : array(),
+				$filelist,
+				$mimelist,
+				$mimenamelist,
 				$object->addr_cc,
 				$object->addr_bcc,
 				$object->deliveryreceipt,

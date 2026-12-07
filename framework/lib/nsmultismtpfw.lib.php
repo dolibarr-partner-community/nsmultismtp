@@ -2,13 +2,13 @@
 /**
  * \file    nsmultismtp/framework/lib/nsmultismtpfw.lib.php
  * \brief   Fonctions du framework NSINFO utilisées par le module nsmultismtp (seulement celles-ci).
- *          Provenance : framework NSINFO (module nsinfo 24.0.11), repris par framework.py : ne pas modifier ici (modifier nsinfo puis relancer « framework »)
+ *          Provenance : framework NSINFO (module nsinfo 24.0.12), repris par framework.py : ne pas modifier ici (modifier nsinfo puis relancer « framework »)
  */
 
-// Provenance : nsinfo/lib/autotrad.lib.php (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php (nsinfo 24.0.12)
 require_once DOL_DOCUMENT_ROOT.'/core/lib/geturl.lib.php';
 
-// Provenance : nsinfo/backport/functions.lib.php, fonction getDolDefaultContextPage (nsinfo 24.0.11) : rattrapage, défini seulement si Dolibarr ne l'a pas
+// Provenance : nsinfo/backport/functions.lib.php, fonction getDolDefaultContextPage (nsinfo 24.0.12) : rattrapage, défini seulement si Dolibarr ne l'a pas
 if (!function_exists('getDolDefaultContextPage')) {
 	/**
 	 * Return the default context page string
@@ -22,7 +22,7 @@ if (!function_exists('getDolDefaultContextPage')) {
 	}
 }
 
-// Provenance : nsinfo/backport/functions.lib.php, fonction dolBuildUrl (nsinfo 24.0.11) : rattrapage, défini seulement si Dolibarr ne l'a pas
+// Provenance : nsinfo/backport/functions.lib.php, fonction dolBuildUrl (nsinfo 24.0.12) : rattrapage, défini seulement si Dolibarr ne l'a pas
 if (!function_exists('dolBuildUrl')) {
 	/**
 	 * Return path of url.
@@ -67,7 +67,7 @@ if (!function_exists('dolBuildUrl')) {
 	}
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradContext (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradContext (nsinfo 24.0.12)
 /**
  * Module dont les réglages de traduction sont utilisés (le module qui appelle les fonctions de cette bibliothèque). Les réglages sont soit
  * communs à tous les modules (par défaut) ou propres au module (option de la page de réglage, constante NSINFO_TRAD_SCOPE_<MODULE>).
@@ -87,7 +87,7 @@ function nsmultismtpfw_nsinfoTradContext($module = null)
 	return $current;
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradForcedScope (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradForcedScope (nsinfo 24.0.12)
 /**
  * Périmètre imposé par le module : sa fonction <module>TradScope() (fichier /<module>/lib/<module>.lib.php) renvoie 'global' (réglages communs à tous
  * les modules) ou 'module' (réglages propres). Sans cette fonction, le périmètre est choisi dans la page de réglage.
@@ -109,7 +109,7 @@ function nsmultismtpfw_nsinfoTradForcedScope($module = '')
 	return in_array($scope, array('global', 'module'), true) ? $scope : '';
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradIsModuleScope (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradIsModuleScope (nsinfo 24.0.12)
 /**
  * Le réglage du module est-il propre (non commun à tous les modules) ?
  * Le module peut imposer son périmètre (nsmultismtpfw_nsinfoTradForcedScope()), sinon c'est le choix fait dans la page de réglage.
@@ -128,7 +128,7 @@ function nsmultismtpfw_nsinfoTradIsModuleScope($module = '')
 	return $forced !== '' ? ($forced == 'module') : (getDolGlobalString('NSINFO_TRAD_SCOPE_'.strtoupper($module)) === 'module');
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradPrefix (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradPrefix (nsinfo 24.0.12)
 /**
  * Préfixe des constantes des réglages : NSINFO_TRAD_ (communs à tous les modules) ou NSINFO_TRAD_<MODULE>_ (propre au module)
  *
@@ -142,7 +142,7 @@ function nsmultismtpfw_nsinfoTradPrefix($module = '')
 	return nsmultismtpfw_nsinfoTradIsModuleScope($module) ? 'NSINFO_TRAD_'.strtoupper($module).'_' : 'NSINFO_TRAD_';
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradProviders (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradProviders (nsinfo 24.0.12)
 /**
  * Fournisseurs de traduction automatique, avec les réglages dont chacun a besoin et ses conditions d'utilisation
  *
@@ -205,7 +205,7 @@ function nsmultismtpfw_nsinfoTradProviders()
 	);
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradLinksHtml (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradLinksHtml (nsinfo 24.0.12)
 /**
  * Liens d'un fournisseur (créer le compte / obtenir la clé, documentation), toujours ouverts dans un nouvel onglet
  *
@@ -228,7 +228,7 @@ function nsmultismtpfw_nsinfoTradLinksHtml($provider, $langs)
 	return $out.'</div>';
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradPosition (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradPosition (nsinfo 24.0.12)
 /**
  * Position du picto de traduction défini dans les réglages : right (à côté du champ), top ou bottom (dans le champ, à droite)
  *
@@ -241,7 +241,7 @@ function nsmultismtpfw_nsinfoTradPosition()
 	return in_array($pos, array('right', 'top', 'bottom')) ? $pos : 'right';
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradFieldsConst (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradFieldsConst (nsinfo 24.0.12)
 /**
  * Nom de la constante des champs qui ont le picto : toujours propre au module (même lorsque les réglages de l'API sont communs à tous les modules)
  *
@@ -255,7 +255,7 @@ function nsmultismtpfw_nsinfoTradFieldsConst($module = '')
 	return $module !== '' ? 'NSINFO_TRAD_'.strtoupper($module).'_FIELDS' : 'NSINFO_TRAD_FIELDS';
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradFields (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradFields (nsinfo 24.0.12)
 /**
  * Champs du module qui ont le picto de traduction : codes cochés dans les réglages (constante nsmultismtpfw_nsinfoTradFieldsConst(), séparés par des virgules).
  * Le module liste ses champs traduisibles avec une fonction <module>TradFields() renvoyant code => libellé ; aucun n'est coché
@@ -268,7 +268,7 @@ function nsmultismtpfw_nsinfoTradFields()
 	return array_values(array_filter(array_map('trim', explode(',', getDolGlobalString(nsmultismtpfw_nsinfoTradFieldsConst())))));
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradColor (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradColor (nsinfo 24.0.12)
 /**
  * Couleur du picto de traduction défini dans les réglages (vert par défaut)
  *
@@ -281,7 +281,7 @@ function nsmultismtpfw_nsinfoTradColor()
 	return preg_match('/^#[0-9a-fA-F]{6}$/', $color) ? $color : '#2E7D32';
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradSetting (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradSetting (nsinfo 24.0.12)
 /**
  * Valeur d'un réglage d'un fournisseur (constante NSINFO_TRAD_<PROVIDER>_<NAME>), ou sa valeur par défaut
  *
@@ -304,7 +304,7 @@ function nsmultismtpfw_nsinfoTradSetting($provider, $name)
 	return $value;
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradActiveProvider (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradActiveProvider (nsinfo 24.0.12)
 /**
  * Fournisseur choisi dans les réglages, seulement si ses réglages obligatoires sont renseignés
  *
@@ -326,7 +326,7 @@ function nsmultismtpfw_nsinfoTradActiveProvider()
 	return $provider;
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradLanguages (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradLanguages (nsinfo 24.0.12)
 /**
  * Langues vers lesquelles le fournisseur des réglages peut traduire (liste demandée à son API, conservée un jour), utilisée par les modules pour proposer le
  * choix d'une langue. Sans fournisseur (ou si son API ne répond pas) : les cinq langues du module.
@@ -424,7 +424,7 @@ function nsmultismtpfw_nsinfoTradLanguages($provider = '', $refresh = false)
 	return $memo[$sign] = $list;
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradIsoCode (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradIsoCode (nsinfo 24.0.12)
 /**
  * Code d'une langue pour l'API : un index (1..5) du module, ou un code du fournisseur (fr, pt-BR, EN-US...)
  *
@@ -441,7 +441,7 @@ function nsmultismtpfw_nsinfoTradIsoCode($value)
 	return preg_match('/^[A-Za-z]{2,3}([-_][A-Za-z0-9]{2,8})?$/', (string) $value) ? str_replace('_', '-', (string) $value) : '';
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradTranslate (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradTranslate (nsinfo 24.0.12)
 /**
  * Traduit un texte avec le fournisseur choisi dans les réglages
  *
@@ -558,7 +558,7 @@ function nsmultismtpfw_nsinfoTradTranslate($text, $from, $to, $ishtml, &$error, 
 	return null;
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradHtmlNodes (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradHtmlNodes (nsinfo 24.0.12)
 /**
  * Texte HTML traduit par un fournisseur qui ne traduit que le texte brut (MyMemory, Lingva) : le balisage est conservé, seuls les textes
  * entre les balises sont traduits, un par un, puis remis en place (gras, listes, liens, couleurs... sont conservés).
@@ -614,7 +614,7 @@ function nsmultismtpfw_nsinfoTradHtmlNodes($html, $from, $to, &$error, $provider
 	return $out;
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradCall (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradCall (nsinfo 24.0.12)
 /**
  * Appel d'une API
  *
@@ -630,7 +630,7 @@ function nsmultismtpfw_nsinfoTradCall($url, $method, $body, $headers, $localurl)
 	return getURLContent($url, ($method == 'POST' ? 'POSTALREADYFORMATED' : 'GET'), ($method == 'POST' ? $body : ''), 1, $headers, array('http', 'https'), $localurl, -1, 10, 30);
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradDecode (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradDecode (nsinfo 24.0.12)
 /**
  * Décode la réponse JSON d'une API
  *
@@ -648,7 +648,7 @@ function nsmultismtpfw_nsinfoTradDecode($res, &$error)
 	return is_array($data) ? $data : array();
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradFail (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradFail (nsinfo 24.0.12)
 /**
  * Erreur d'une API : message du fournisseur ou code HTTP
  *
@@ -675,7 +675,7 @@ function nsmultismtpfw_nsinfoTradFail($res, $data, &$error)
 	return null;
 }
 
-// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradChunks (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/autotrad.lib.php, fonction nsmultismtpfw_nsinfoTradChunks (nsinfo 24.0.12)
 /**
  * Découpe un texte en morceaux d'au plus $max octets, sur les lignes puis sur les phrases (les lignes vides sont conservées)
  *
@@ -711,7 +711,7 @@ function nsmultismtpfw_nsinfoTradChunks($text, $max)
 	return $chunks;
 }
 
-// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoMenuMinimize (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoMenuMinimize (nsinfo 24.0.12)
 /**
  * Entrée de menu de gauche « Réduire le menu » (même technique que le module Saturne) : un clic réduit le menu
  * de gauche à ses icônes ou le rétablit ; le choix est mémorisé dans le navigateur (js/modules/menu.js).
@@ -761,7 +761,7 @@ function nsmultismtpfw_nsinfoMenuMinimize($mainmenu, $position = 0, $enabled = '
 	);
 }
 
-// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoMenuMinimizePosition (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoMenuMinimizePosition (nsinfo 24.0.12)
 /**
  * Position de l'entrée « Réduire le menu » d'un module : après les entrées du module (9000 et plus), stable d'une
  * activation à l'autre (calculée à partir du code du menu) et libre : une position déjà prise par une entrée sans url
@@ -799,7 +799,7 @@ function nsmultismtpfw_nsinfoMenuMinimizePosition($mainmenu)
 	return $position;
 }
 
-// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoDropZone (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoDropZone (nsinfo 24.0.12)
 /**
  * Zone de dépôt de fichiers (glisser-déposer ou clic), script js/modules/dropZone.js : les fichiers déposés ou choisis
  * sont envoyés aussitôt par un formulaire POST (multipart) vers $url, avec le jeton de sécurité, l'action $action et
@@ -850,7 +850,7 @@ function nsmultismtpfw_nsinfoDropZone($htmlname, $url, $action, $hiddens = array
 	return $out;
 }
 
-// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoDolibarrFontAwesomeVersion (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoDolibarrFontAwesomeVersion (nsinfo 24.0.12)
 /**
  * Version (premier nombre) de Font Awesome fournie avec Dolibarr (dossier htdocs/theme/common/fontawesome-<N>)
  *
@@ -872,7 +872,7 @@ function nsmultismtpfw_nsinfoDolibarrFontAwesomeVersion()
 	return $found;
 }
 
-// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoFontAwesomeLoaded (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoFontAwesomeLoaded (nsinfo 24.0.12)
 /**
  * Indique si le Font Awesome Free 7 du framework NSINFO (classes nsfa-*, dossier nsinfo/fontawesome) est chargé :
  * seulement lorsque le Font Awesome de Dolibarr est plus ancien que la version 7 (5 pour Dolibarr 20 à 23), afin que Dolibarr garde ses propres
@@ -885,7 +885,7 @@ function nsmultismtpfw_nsinfoFontAwesomeLoaded()
 	return nsmultismtpfw_nsinfoDolibarrFontAwesomeVersion() < 7;
 }
 
-// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoCanSetup (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoCanSetup (nsinfo 24.0.12)
 /**
  * Accès aux réglages d'un module : administrateur de Dolibarr, ou droit « Réglages du module » du module
  * (droit setup / write déclaré par le module, qui ouvre ses pages de réglages sans être administrateur)
@@ -908,7 +908,7 @@ function nsmultismtpfw_nsinfoCanSetup($module)
 	return $module !== '' && isModEnabled($module) && $user->hasRight($module, 'setup', 'write');
 }
 
-// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoFaIcon (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/nsinfo.lib.php, fonction nsmultismtpfw_nsinfoFaIcon (nsinfo 24.0.12)
 /**
  * Icône de Font Awesome Free 7 : les classes nsfa-* lorsque la copie du framework NSINFO est chargée, sinon les classes fa-* de Dolibarr
  * (Dolibarr 7 ou plus)
@@ -933,7 +933,7 @@ function nsmultismtpfw_nsinfoFaIcon($name, $color = '', $style = 'solid', $morec
 	return '<i class="'.$class.'"'.($color ? ' style="color: '.dol_escape_htmltag($color).';"' : '').'></i>';
 }
 
-// Provenance : nsinfo/lib/phpversif.lib.php, fonction isModEnabled (nsinfo 24.0.11) : rattrapage, défini seulement si Dolibarr ne l'a pas
+// Provenance : nsinfo/lib/phpversif.lib.php, fonction isModEnabled (nsinfo 24.0.12) : rattrapage, défini seulement si Dolibarr ne l'a pas
 /**
  * Le module Dolibarr est-il activé ?
  *
@@ -948,7 +948,7 @@ if (!function_exists('isModEnabled')) {
 	}
 }
 
-// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoVerticalTabsStart (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoVerticalTabsStart (nsinfo 24.0.12)
 /**
  * Ouvre une mise en page à onglets verticaux : liste des onglets à gauche, contenu à droite
  * (même tableau d'onglets que dol_get_fiche_head : url, libellé HTML, clé) ; à fermer avec nsmultismtpfw_nsinfoVerticalTabsEnd()
@@ -987,7 +987,7 @@ function nsmultismtpfw_nsinfoVerticalTabsStart($head, $active)
     print '</nav><div class="nsinfo-vtabs-content">';
 }
 
-// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoSectionResetFlag (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoSectionResetFlag (nsinfo 24.0.12)
 /**
  * Picto ↺ cliquable d'un sous-onglet vertical dont des réglages ne sont pas à leur valeur par défaut : un clic remet par
  * défaut les réglages de ce sous-onglet (action nsinforesetsection, traitée par nsmultismtpfw_nsinfoAction()). Chaîne vide si tout est par défaut.
@@ -1013,7 +1013,7 @@ function nsmultismtpfw_nsinfoSectionResetFlag($changed, $section)
     return ' ' . str_replace('<i ', '<i data-url="' . dol_escape_htmltag($url) . '" title="' . dol_escape_htmltag($langs->trans('NsinfoDefaultsDiffer', count($changed))) . '" ', nsmultismtpfw_nsinfoFaIcon('rotate-left', '#553885', 'solid', 'nsinfo-reset cursorpointer'));
 }
 
-// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoVerticalTabsEnd (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoVerticalTabsEnd (nsinfo 24.0.12)
 /**
  * Ferme la mise en page à onglets verticaux ouverte par nsmultismtpfw_nsinfoVerticalTabsStart()
  *
@@ -1024,7 +1024,7 @@ function nsmultismtpfw_nsinfoVerticalTabsEnd()
     print '</div></div>';
 }
 
-// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoIsDefault (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoIsDefault (nsinfo 24.0.12)
 /**
  * Un réglage a-t-il sa valeur par défaut ? (vrai aussi si le réglage ne déclare pas de 'default')
  *
@@ -1051,7 +1051,7 @@ function nsmultismtpfw_nsinfoIsDefault($key, $desc)
 	return ($current === $default || ($current === '' && $default === '0'));
 }
 
-// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoDefaultsBySection (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoDefaultsBySection (nsinfo 24.0.12)
 /**
  * Réglages qui ne sont pas à leur valeur par défaut, rangés par section (une section commence à chaque paramètre de type 'titletab')
  *
@@ -1079,7 +1079,7 @@ function nsmultismtpfw_nsinfoDefaultsBySection($arrayofparameters)
 	return $result;
 }
 
-// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoDefaultsNotice (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoDefaultsNotice (nsinfo 24.0.12)
 /**
  * Signal « réglages différents du défaut » d'une page d'administration : nombre de réglages modifiés et picto ↺ pour tout remettre par défaut
  * (action nsinforesetall, traitée par nsmultismtpfw_nsinfoAction()). Chaînes vides si tout est par défaut.
@@ -1111,7 +1111,7 @@ function nsmultismtpfw_nsinfoDefaultsNotice($arrayofparameters, $keys = null)
 		. '<a class="reposition" href="' . $_SERVER['PHP_SELF'] . '?' . http_build_query($query) . '">' . dol_escape_htmltag($langs->trans('NsinfoResetAllDefaults')) . '</a></div>';
 }
 
-// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoDefaultPicto (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoDefaultPicto (nsinfo 24.0.12)
 /**
  * Picto « remettre par défaut » d'un réglage : affiché seulement si la valeur en cours diffère de la valeur par défaut déclarée par le module
  * (clé 'default' du paramètre). Un interrupteur éteint n'a pas de constante : il compte pour 0.
@@ -1134,7 +1134,7 @@ function nsmultismtpfw_nsinfoDefaultPicto($key, $desc)
 	return ' <a class="reposition nsinfo-default" href="' . $_SERVER['PHP_SELF'] . '?' . http_build_query($query) . '" title="' . dol_escape_htmltag($langs->trans('NsinfoResetDefault')) . '">' . nsmultismtpfw_nsinfoFaIcon('rotate-left', '#553885') . '</a>';
 }
 
-// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoSetup (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoSetup (nsinfo 24.0.12)
 /**
  * @param $arrayofparameters
  * @return void
@@ -2172,7 +2172,7 @@ jQuery(function($) {
 
 }
 
-// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoAction (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfoAction (nsinfo 24.0.12)
 function nsmultismtpfw_nsinfoAction($action, $var, $value, $vartxt, $varround, $valuetxt, $defaultvalue = '', $varcolor = '', $varlist = '', $vartxtadv = '', $varselectfa = '', $arrayofparameters = array())
 {
 
@@ -2359,7 +2359,7 @@ function nsmultismtpfw_nsinfoAction($action, $var, $value, $vartxt, $varround, $
     else return 0;
 }
 
-// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfo_check_access (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_nsinfo_check_access (nsinfo 24.0.12)
 /**
  * Vérifie l’accès de l’utilisateur à la page courante
  *
@@ -2398,7 +2398,7 @@ function nsmultismtpfw_nsinfo_check_access($permission, object $object = null, b
     }
 }
 
-// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_getVersionModule (nsinfo 24.0.11)
+// Provenance : nsinfo/lib/setup.lib.php, fonction nsmultismtpfw_getVersionModule (nsinfo 24.0.12)
 function nsmultismtpfw_getVersionModule($namemodule)
 {
     global $db;
